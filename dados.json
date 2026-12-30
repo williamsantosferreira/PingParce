@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-30T11:49:29.549Z",
+  "updatedAt": "2026-12-30T13:53:06.335Z",
   "sectors": [
     {
       "code": "CEE",
@@ -1542,7 +1542,8 @@
       "participants": [],
       "monthEnd": 7,
       "monthStart": 7,
-      "hasThirdPlace": false
+      "hasThirdPlace": false,
+      "rulesNote": ""
     },
     {
       "id": "t-cee-open",
@@ -1566,9 +1567,12 @@
       "bracket": {},
       "koSlots": [],
       "participants": [],
-      "monthEnd": 1,
-      "monthStart": 1,
-      "hasThirdPlace": false
+      "monthEnd": 2,
+      "monthStart": 2,
+      "hasThirdPlace": false,
+      "rulesNote": "",
+      "tier": "open",
+      "advancePerGroup": 2
     },
     {
       "id": "t-prj-classic",
@@ -1594,7 +1598,8 @@
       "participants": [],
       "monthEnd": 3,
       "monthStart": 3,
-      "hasThirdPlace": false
+      "hasThirdPlace": false,
+      "rulesNote": ""
     },
     {
       "id": "t-gaf-smash",
@@ -1620,7 +1625,8 @@
       "participants": [],
       "monthEnd": 5,
       "monthStart": 5,
-      "hasThirdPlace": false
+      "hasThirdPlace": false,
+      "rulesNote": ""
     },
     {
       "id": "t-ouvidoria-open",
@@ -1646,7 +1652,8 @@
       "participants": [],
       "monthEnd": 9,
       "monthStart": 9,
-      "hasThirdPlace": false
+      "hasThirdPlace": false,
+      "rulesNote": ""
     },
     {
       "id": "t-wwt-arce",
@@ -1672,7 +1679,8 @@
       "participants": [],
       "monthEnd": 11,
       "monthStart": 11,
-      "hasThirdPlace": false
+      "hasThirdPlace": false,
+      "rulesNote": ""
     }
   ],
   "config": {
@@ -1690,6 +1698,7 @@
     "amistosoWeight": 0.6,
     "kEarly": 60,
     "kNormal": 30,
+    "nextEventId": "",
     "weights": {
       "amistoso": 0.7,
       "liga": 1,

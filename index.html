@@ -98,7 +98,7 @@
 
   /* Admin Publication Bar */
   .pub-bar {
-    position: sticky; top: 59px; z-index: 35;
+    position: relative; z-index: 35;
     background: var(--card-alt);
     border-bottom: 1px solid var(--line);
     padding: 8px 12px;
@@ -1604,7 +1604,7 @@
       ),
       el('div', { className: 'kpi gold clickable', role: 'button', tabIndex: 0, title: 'Abrir aba Próximo Evento', onclick: () => { tab = 'proximo'; setErr(''); render(); }, onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { tab = 'proximo'; setErr(''); render(); } } },
         el('div', { className: 'kpi-label' },
-          el('span', null, 'Próximo Evento'),
+          el('span', null, 'PRÓXIMO EVENTO'),
           isLive ? el('span', { className: 'pill pill-live', style: 'padding:1px 6px; font-size:0.62rem;' }, el('span', { className: 'live-dot' }), 'HOJE/ATIVO')
             : (nextEv?.tier === 'grand' ? el('span', { className: 'pill pill-gold', style: 'padding:1px 6px; font-size:0.62rem;' }, '★ MAJOR') : null)
         ),
@@ -2209,7 +2209,7 @@
             const a = el('select', null, ...state.players.map(p => el('option', { value: p.id }, upper(p.name))));
             const b = el('select', null, ...state.players.map(p => el('option', { value: p.id }, upper(p.name))));
             b.value = state.players[1].id;
-            openDialog('Novo Amistoso', [el('div', { className: 'grid-2' }, a, b)], async () => {
+            openDialog('Novo Amistoso', [el('div', { className: 'grid-2' }, el('div', { className: 'field' }, el('label', null, 'Jogador 1'), a), el('div', { className: 'field' }, el('label', null, 'Jogador 2'), b))], async () => {
               if (a.value === b.value) return 'Escolha jogadores diferentes.';
               setTimeout(() => openResultDialog({ id: uid(), a: a.value, b: b.value, comp: 'amistoso', stage: 'amistoso', toWin: 2, target: 11, date: iso(new Date()), time: '', sets: null, ts: 0, weight: state.config.amistosoWeight }));
             }, 'Informar placar');

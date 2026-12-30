@@ -4,15 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PingPARCE — Ping Pong da ARCE</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
 <style>
   :root {
-    --bg: #f3f5f4;
+    --bg: #f3f6f4;
     --card: #ffffff;
-    --card-alt: #f8faf9;
+    --card-alt: #f7faf8;
     --ink: #0f1f19;
     --mut: #52635c;
     --line: #dbe3de;
@@ -31,7 +27,7 @@
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #0b1210;
+      --bg: #0b120f;
       --card: #131e19;
       --card-alt: #182620;
       --ink: #edf3ef;
@@ -49,7 +45,7 @@
     }
   }
   :root[data-theme="dark"] {
-    --bg: #0b1210;
+    --bg: #0b120f;
     --card: #131e19;
     --card-alt: #182620;
     --ink: #edf3ef;
@@ -71,16 +67,15 @@
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    line-height: 1.45;
+    font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  .font-sport { font-family: 'Barlow Condensed', 'Inter', system-ui, sans-serif; }
-  .uppercase-name { text-transform: uppercase; letter-spacing: 0.02em; }
+  .uppercase { text-transform: uppercase; letter-spacing: 0.02em; }
+  .tabnum { font-variant-numeric: tabular-nums; }
 
-  .app-shell { max-width: 1120px; margin: 0 auto; padding: 0 14px 48px; }
+  .app-shell { max-width: 1140px; margin: 0 auto; padding: 0 12px 64px; }
 
-  /* Sticky Header */
+  /* Header */
   header.topbar {
     position: sticky; top: 0; z-index: 40;
     background: var(--card);
@@ -88,145 +83,168 @@
     box-shadow: var(--shadow);
   }
   .topbar-inner {
-    max-width: 1120px; margin: 0 auto; padding: 10px 14px;
+    max-width: 1140px; margin: 0 auto; padding: 8px 12px;
     display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
   }
   .brand-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-  .brand-wrap svg { width: 46px; height: 46px; flex: none; }
-  .brand { font-family: 'Barlow Condensed', sans-serif; font-size: 2rem; font-weight: 800; line-height: 0.95; letter-spacing: 0.01em; }
+  .brand-wrap svg { width: 42px; height: 42px; flex: none; }
+  .brand { font-size: 1.65rem; font-weight: 900; line-height: 0.95; letter-spacing: -0.02em; }
   .brand i { font-style: normal; color: var(--ora); }
-  .tag { font-size: 0.65rem; letter-spacing: 0.2em; color: var(--mut); font-weight: 700; margin-top: 2px; }
+  .tag { font-size: 0.62rem; letter-spacing: 0.18em; color: var(--mut); font-weight: 800; margin-top: 2px; }
+  .sync-pill {
+    font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: var(--soft); color: var(--acc); border: 1px solid var(--line);
+  }
+  .sync-pill.dirty { background: rgba(242,140,24,0.16); color: #b86200; border-color: var(--ora); }
+  :root[data-theme="dark"] .sync-pill.dirty { color: #ffb74d; }
 
-  /* Buttons & Inputs */
+  /* Admin Publication Bar */
+  .pub-bar {
+    position: sticky; top: 59px; z-index: 35;
+    background: var(--card-alt);
+    border-bottom: 1px solid var(--line);
+    padding: 8px 12px;
+  }
+  .pub-bar-inner {
+    max-width: 1140px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+
+  /* Controls */
   button, select, input, textarea {
     font: inherit; color: inherit;
     border: 1px solid var(--line);
     background: var(--card);
     border-radius: 10px;
-    padding: 9px 13px;
-    min-height: 44px;
-    transition: all 0.15s ease;
+    padding: 8px 12px;
+    min-height: 40px;
+    transition: border-color 0.15s, background 0.15s;
   }
-  textarea { min-height: 76px; resize: vertical; }
+  textarea { min-height: 70px; resize: vertical; }
   button { cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
   button:hover:not(:disabled) { border-color: var(--acc); }
   button.pri { background: var(--acc); color: var(--on); border-color: var(--acc); }
   button.pri:hover:not(:disabled) { background: var(--acc-hover); }
-  button.gold { background: var(--gold); color: #1a1300; border-color: var(--gold); font-weight: 700; }
+  button.gold { background: var(--gold); color: #1a1300; border-color: var(--gold); font-weight: 800; }
   button.danger { color: var(--bad); border-color: var(--bad); background: transparent; }
   button.danger:hover:not(:disabled) { background: var(--bad-soft); }
-  button.sm { min-height: 36px; padding: 6px 10px; font-size: 0.85rem; }
-  button[aria-pressed="true"] { background: var(--acc); color: var(--on); border-color: var(--acc); }
+  button.sm { min-height: 34px; padding: 5px 10px; font-size: 0.82rem; }
   button:disabled { opacity: 0.5; cursor: not-allowed; }
   button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
     outline: 3px solid var(--ora); outline-offset: 1px;
   }
 
-  /* Nav pills */
+  /* Nav */
   nav.main-nav {
-    display: flex; gap: 6px; overflow-x: auto; padding: 12px 0 6px;
+    display: flex; gap: 6px; overflow-x: auto; padding: 12px 0 8px;
     scrollbar-width: none;
   }
   nav.main-nav::-webkit-scrollbar { display: none; }
   nav.main-nav button {
-    flex: 0 0 auto; border-radius: 999px; padding: 8px 16px; min-height: 42px;
-    background: var(--card); border: 1px solid var(--line); color: var(--mut); font-size: 0.92rem;
+    flex: 0 0 auto; border-radius: 999px; padding: 7px 15px; min-height: 38px;
+    background: var(--card); border: 1px solid var(--line); color: var(--mut); font-size: 0.9rem;
   }
   nav.main-nav button[aria-current="true"] {
-    background: var(--acc); color: var(--on); border-color: var(--acc); box-shadow: 0 2px 8px rgba(8,104,74,0.22);
+    background: var(--acc); color: var(--on); border-color: var(--acc);
+    box-shadow: 0 2px 8px rgba(8,104,74,0.22);
   }
 
-  /* Cards & KPI */
+  /* Cards & KPIs */
   .card {
     background: var(--card); border: 1px solid var(--line);
-    border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow);
+    border-radius: 14px; padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow);
   }
   .card-gold {
     border-color: var(--gold);
-    background: linear-gradient(135deg, var(--gold-soft) 0%, var(--card) 55%);
+    background: linear-gradient(135deg, var(--gold-soft) 0%, var(--card) 58%);
   }
-  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 12px; }
   .kpi {
-    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-    padding: 14px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; box-shadow: var(--shadow); position: relative; overflow: hidden;
   }
-  .kpi::after {
-    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--acc);
-  }
+  .kpi::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--acc); }
   .kpi.ora::after { background: var(--ora); }
   .kpi.gold::after { background: var(--gold); }
-  .kpi-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mut); font-weight: 700; }
-  .kpi-val { font-family: 'Barlow Condensed', sans-serif; font-size: 1.7rem; font-weight: 800; line-height: 1.1; margin: 4px 0 2px; }
+  .kpi-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mut); font-weight: 700; }
+  .kpi-val { font-size: 1.45rem; font-weight: 900; line-height: 1.15; margin: 3px 0 2px; }
 
   /* Tables */
   .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--line); }
-  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
-  th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
-  th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mut); background: var(--card-alt); font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.88rem; }
+  th, td { padding: 9px 7px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
+  th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mut); background: var(--card-alt); font-weight: 800; }
   td:nth-child(2), th:nth-child(2) { text-align: left; position: sticky; left: 0; background: var(--card); z-index: 2; }
   th:nth-child(2) { background: var(--card-alt); z-index: 3; }
   tr:last-child td { border-bottom: 0; }
-  tr.rank-top td:first-child { box-shadow: inset 4px 0 0 var(--acc); font-weight: 800; }
-  tr.rank-1 td:first-child { box-shadow: inset 4px 0 0 var(--gold); color: var(--gold); }
-  tr.rank-2 td:first-child { box-shadow: inset 4px 0 0 var(--silver); }
-  tr.rank-3 td:first-child { box-shadow: inset 4px 0 0 var(--bronze); }
-  tr.qualify td:first-child { box-shadow: inset 4px 0 0 var(--acc); font-weight: 700; }
+  tr.top4 td:first-child { box-shadow: inset 4px 0 0 var(--acc); font-weight: 800; color: var(--acc); }
+  tr.rank1 td:first-child { box-shadow: inset 4px 0 0 var(--gold); font-weight: 900; color: var(--gold); }
 
-  /* Pills & Badges */
-  .pill { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 3px 9px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+  /* Pills & Avatars */
+  .pill { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 2px 8px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
   .pill-soft { background: var(--soft); color: var(--acc); }
-  .pill-ora { background: rgba(242, 140, 24, 0.16); color: #b86200; }
+  .pill-ora { background: rgba(242,140,24,0.16); color: #b86200; }
   :root[data-theme="dark"] .pill-ora { color: #ffb74d; }
   .pill-gold { background: var(--gold); color: #1a1300; }
   .pill-bad { background: var(--bad-soft); color: var(--bad); }
   .pill-mut { background: var(--card-alt); color: var(--mut); border: 1px solid var(--line); }
 
   .avatar {
-    width: 34px; height: 34px; border-radius: 50%; object-fit: cover;
+    width: 32px; height: 32px; border-radius: 50%; object-fit: cover;
     display: inline-flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 0.8rem; color: #fff; flex: none;
+    font-weight: 800; font-size: 0.76rem; color: #fff; flex: none;
     border: 2px solid var(--line);
   }
-  .avatar-lg { width: 88px; height: 88px; font-size: 1.9rem; border-width: 3px; }
-  .player-link {
+  .avatar-lg { width: 84px; height: 84px; font-size: 1.8rem; border-width: 3px; }
+  .player-btn {
     display: inline-flex; align-items: center; gap: 8px;
     background: none; border: 0; padding: 0; min-height: 0; color: var(--ink);
     font-weight: 700; text-align: left; cursor: pointer;
   }
-  .player-link:hover { color: var(--acc); text-decoration: underline; }
+  .player-btn:hover { color: var(--acc); text-decoration: underline; }
 
-  .wd-v { display: inline-flex; width: 20px; height: 20px; border-radius: 50%; background: var(--acc); color: var(--on); font-size: 0.65rem; font-weight: 800; align-items: center; justify-content: center; }
-  .wd-d { display: inline-flex; width: 20px; height: 20px; border-radius: 50%; background: var(--bad); color: #fff; font-size: 0.65rem; font-weight: 800; align-items: center; justify-content: center; }
+  .wd { display: inline-flex; width: 19px; height: 19px; border-radius: 50%; font-size: 0.65rem; font-weight: 800; align-items: center; justify-content: center; color: #fff; }
+  .wd-v { background: var(--acc); }
+  .wd-d { background: var(--bad); }
+  .delta-pos { color: var(--acc); font-weight: 800; }
+  .delta-neg { color: var(--bad); font-weight: 800; }
 
-  /* Match row */
+  /* Matches */
   .match-row {
-    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-    padding: 12px 0; border-bottom: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 10px 0; border-bottom: 1px solid var(--line);
   }
   .match-row:last-child { border-bottom: 0; }
-  .win-name { color: var(--acc); font-weight: 800; }
+  .win-txt { color: var(--acc); font-weight: 800; }
 
-  /* Bracket */
-  .bracket-scroll { overflow-x: auto; padding-bottom: 10px; }
-  .bracket { display: flex; gap: 18px; min-width: max-content; align-items: stretch; }
-  .b-round { display: flex; flex-direction: column; justify-content: space-around; gap: 14px; min-width: 245px; }
-  .b-round-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: var(--mut); text-align: center; letter-spacing: 0.06em; }
+  /* Bracket with connector lines */
+  .bracket-scroll { overflow-x: auto; padding: 6px 0 12px; }
+  .bracket { display: flex; gap: 28px; min-width: max-content; align-items: stretch; }
+  .b-round { display: flex; flex-direction: column; justify-content: space-around; gap: 14px; min-width: 245px; position: relative; }
+  .b-round-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; color: var(--mut); text-align: center; letter-spacing: 0.06em; margin-bottom: 4px; }
   .b-game {
     background: var(--card-alt); border: 1px solid var(--line); border-radius: 12px;
-    padding: 10px; position: relative;
+    padding: 9px; position: relative;
+  }
+  .b-round:not(:last-child) .b-game::after {
+    content: ""; position: absolute; right: -15px; top: 50%; width: 15px; height: 2px; background: var(--line);
+  }
+  .b-round:not(:first-child) .b-game::before {
+    content: ""; position: absolute; left: -15px; top: 50%; width: 15px; height: 2px; background: var(--line);
   }
   .b-slot {
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    padding: 6px 8px; border-radius: 8px; margin-bottom: 4px; background: var(--card); border: 1px solid var(--line);
+    padding: 5px 7px; border-radius: 7px; margin-bottom: 4px; background: var(--card); border: 1px solid var(--line);
+    font-size: 0.82rem;
   }
   .b-slot.winner { border-color: var(--acc); background: var(--soft); font-weight: 800; }
-  .b-score { font-family: 'Barlow Condensed', sans-serif; font-size: 1.25rem; font-weight: 800; min-width: 20px; text-align: center; }
+  .b-score { font-weight: 900; font-variant-numeric: tabular-nums; min-width: 18px; text-align: center; }
 
-  /* Gantt Calendar */
+  /* Gantt */
   .gantt { overflow-x: auto; }
-  .gantt-grid { min-width: 720px; display: grid; grid-template-columns: 180px repeat(12, 1fr); gap: 4px; align-items: center; }
-  .gantt-head { font-size: 0.7rem; font-weight: 700; color: var(--mut); text-align: center; padding: 4px 0; }
-  .gantt-track { grid-column: 2 / -1; position: relative; height: 28px; background: var(--card-alt); border-radius: 6px; border: 1px solid var(--line); }
+  .gantt-grid { min-width: 720px; display: grid; grid-template-columns: 185px repeat(12, 1fr); gap: 5px; align-items: center; }
+  .gantt-head { font-size: 0.7rem; font-weight: 800; color: var(--mut); text-align: center; }
+  .gantt-track { grid-column: 2 / -1; position: relative; height: 26px; background: var(--card-alt); border-radius: 6px; border: 1px solid var(--line); }
   .gantt-bar {
     position: absolute; top: 3px; bottom: 3px; border-radius: 5px;
     display: flex; align-items: center; padding: 0 8px; font-size: 0.7rem; font-weight: 700;
@@ -236,23 +254,32 @@
   /* Dialog */
   dialog {
     background: var(--card); color: var(--ink); border: 1px solid var(--line);
-    border-radius: 16px; width: min(560px, 95vw); max-height: 90vh; overflow-y: auto;
-    padding: 18px; box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    border-radius: 16px; width: min(560px, 95vw); max-height: 92vh; overflow-y: auto;
+    padding: 18px; box-shadow: 0 16px 48px rgba(0,0,0,0.35);
   }
-  dialog.wide { width: min(740px, 96vw); }
+  dialog.wide { width: min(760px, 96vw); }
   dialog::backdrop { background: rgba(0,0,0,0.55); backdrop-filter: blur(2px); }
 
-  .field { margin-bottom: 11px; }
-  .field label { display: block; font-size: 0.8rem; color: var(--mut); font-weight: 600; margin-bottom: 4px; }
-  .field input, .field select, .field textarea { width: 100%; }
   .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 0.78rem; color: var(--mut); font-weight: 700; margin-bottom: 4px; }
+  .field input, .field select, .field textarea { width: 100%; }
   .sets-grid { display: grid; grid-template-columns: 3.5em 1fr 1fr; gap: 8px; align-items: center; margin: 10px 0; }
-  .sets-grid input { text-align: center; font-weight: 700; }
-  .err { color: var(--bad); font-weight: 600; font-size: 0.9rem; margin: 6px 0; min-height: 1.2em; }
-  .mut { color: var(--mut); font-size: 0.85rem; }
-  svg.chart { width: 100%; height: auto; display: block; }
+  .sets-grid input { text-align: center; font-weight: 800; }
   .sub-nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .err { color: var(--bad); font-weight: 700; font-size: 0.88rem; margin: 6px 0; }
+  .toast {
+    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+    background: var(--ink); color: var(--card); padding: 10px 16px; border-radius: 999px;
+    font-size: 0.85rem; font-weight: 700; z-index: 90; box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 1; }
+  .mut { color: var(--mut); font-size: 0.84rem; }
+  svg.chart { width: 100%; height: auto; display: block; }
+  label.chk { display: inline-flex; align-items: center; gap: 6px; font-size: 0.84rem; cursor: pointer; font-weight: 600; }
+  label.chk input { width: 17px; height: 17px; min-height: 0; margin: 0; }
 </style>
 </head>
 <body>
@@ -276,213 +303,437 @@
     </div>
 
     <div class="row">
+      <span id="syncPill" class="sync-pill">Carregando…</span>
       <button type="button" id="themeBtn" class="sm" aria-label="Alternar tema" title="Alternar tema">🌓</button>
-      <button type="button" id="adminBtn" class="sm">🔒 Visualização</button>
+      <button type="button" id="adminBtn" class="sm">🔒 Admin</button>
     </div>
   </div>
 </header>
 
+<div id="pubBar" class="pub-bar" hidden></div>
+
 <div class="app-shell">
-  <div id="banner" class="mut" style="margin-top:10px; font-size:0.82rem;"></div>
-  <nav id="nav" class="main-nav" aria-label="Seções principais"></nav>
+  <nav id="nav" class="main-nav" aria-label="Seções"></nav>
   <div id="errBar" class="err" role="alert"></div>
   <main id="view"></main>
 </div>
 
 <dialog id="dlg"></dialog>
+<div id="toast" class="toast" role="status"></div>
 
-<!-- Firebase SDKs (optional graceful fallback if offline/unconfigured) -->
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-  import { getAuth, signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword, signOut, onAuthStateChanged, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-  import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+<script>
+(() => {
+  'use strict';
 
-  /* --------------------------------------------------------------------------
-   * CONFIGURAÇÃO & CONSTANTES
-   * -------------------------------------------------------------------------- */
-  const SECTORS = [
-    'CEE', 'CSB', 'PRJ', 'OUVIDORIA', 'GAF', 'CGC', 'COTRA',
-    'CET', 'CAF', 'ASCOM', 'CONSELHO DIRETOR', 'TI/GOVERNANÇA',
-    'PLANEJAMENTO', 'OUTRO'
-  ];
+  /* ------------------------------------------------------------------------
+   * CONSTANTES & CONFIGURAÇÃO PADRÃO DO GITHUB
+   * ------------------------------------------------------------------------ */
+  const DEFAULT_GH = { owner: 'williamsantosferreira', repo: 'PingParce', branch: 'main', path: 'dados.json' };
+  const LS_TOKEN = 'pp_gh_token';
+  const LS_GHCFG = 'pp_gh_cfg';
+  const LS_DRAFT = 'pp_draft_v4';
+  const LS_DIRTY = 'pp_dirty_v4';
+  const LS_AUTO  = 'pp_auto_pub';
+  const LS_THEME = 'pp_theme';
 
+  const SECTORS = ['CEE', 'CSB', 'PRJ', 'OUVIDORIA', 'GAF', 'OUTRO'];
   const SECTOR_COLORS = {
-    'CEE': '#0284c7', 'CSB': '#0891b2', 'PRJ': '#7c3aed',
-    'OUVIDORIA': '#db2777', 'GAF': '#ea580c', 'GERAL': '#d4a017',
-    'CGC': '#059669', 'COTRA': '#4f46e5', 'CET': '#0d9488',
-    'CAF': '#65a30d', 'ASCOM': '#e11d48', 'CONSELHO DIRETOR': '#b45309',
-    'TI/GOVERNANÇA': '#2563eb', 'PLANEJAMENTO': '#9333ea', 'OUTRO': '#64748b'
+    'CEE': '#2563eb',
+    'CSB': '#0891b2',
+    'PRJ': '#7c3aed',
+    'OUVIDORIA': '#d97706',
+    'GAF': '#059669',
+    'GERAL': '#d4a017',
+    'OUTRO': '#64748b'
   };
 
-  const DEFAULT_WEIGHTS = { amistoso: 0.6, liga: 1.0, setor: 1.5, wwt: 2.5, finalBonus: 1.2 };
-  const DEFAULT_LIGA = { toWin: 2, target: 11, turns: 1, perDay: 3, year: 2027 };
-
-  const OFFICIAL_TOURNAMENTS = [
-    { id: 't-wwt-arce', name: 'WWT ARCE', sector: 'GERAL', isMajor: true, startDate: '2027-10-04', endDate: '2027-10-29', status: 'Planejado', weight: 2.5, hasGroups: true, groupCount: 2, qualifyPerGroup: 2, seedId: '', seedDirectKO: false, toWin: 2, koToWin: 3, finalToWin: 3, target: 11, players: [], groups: {}, bracket: {}, thirdPlace: true },
-    { id: 't-cee-open', name: 'CEE Power Open', sector: 'CEE', isMajor: false, startDate: '2027-03-08', endDate: '2027-03-26', status: 'Planejado', weight: 1.5, hasGroups: true, groupCount: 2, qualifyPerGroup: 2, seedId: '', seedDirectKO: true, toWin: 2, koToWin: 2, finalToWin: 3, target: 11, players: [], groups: {}, bracket: {}, thirdPlace: false },
-    { id: 't-csb-aguas', name: 'CSB Águas Abertas', sector: 'CSB', isMajor: false, startDate: '2027-05-10', endDate: '2027-05-28', status: 'Planejado', weight: 1.5, hasGroups: true, groupCount: 2, qualifyPerGroup: 2, seedId: '', seedDirectKO: true, toWin: 2, koToWin: 2, finalToWin: 3, target: 11, players: [], groups: {}, bracket: {}, thirdPlace: false },
-    { id: 't-prj-classic', name: 'PRJ Classic', sector: 'PRJ', isMajor: false, startDate: '2027-07-05', endDate: '2027-07-23', status: 'Planejado', weight: 1.5, hasGroups: false, groupCount: 2, qualifyPerGroup: 2, seedId: '', seedDirectKO: true, toWin: 2, koToWin: 2, finalToWin: 3, target: 11, players: [], groups: {}, bracket: {}, thirdPlace: false },
-    { id: 't-ouvidoria-open', name: 'Ouvidoria Open', sector: 'OUVIDORIA', isMajor: false, startDate: '2027-09-06', endDate: '2027-09-24', status: 'Planejado', weight: 1.5, hasGroups: false, groupCount: 2, qualifyPerGroup: 2, seedId: '', seedDirectKO: true, toWin: 2, koToWin: 2, finalToWin: 3, target: 11, players: [], groups: {}, bracket: {}, thirdPlace: false },
-    { id: 't-gaf-smash', name: 'GAF Grand Smash', sector: 'GAF', isMajor: false, startDate: '2027-11-08', endDate: '2027-11-26', status: 'Planejado', weight: 1.5, hasGroups: true, groupCount: 2, qualifyPerGroup: 2, seedId: '', seedDirectKO: true, toWin: 2, koToWin: 2, finalToWin: 3, target: 11, players: [], groups: {}, bracket: {}, thirdPlace: false }
+  const OFFICIAL_CAL = [
+    { id: 't-cee-open', name: 'CEE Power Open', sector: 'CEE', isMajor: false, startDate: '2027-03-08', endDate: '2027-03-26', weight: 1.5, hasGroups: true, groupCount: 2, qualifyPerGroup: 2, toWin: 2, finalToWin: 3, target: 11 },
+    { id: 't-csb-aguas', name: 'CSB Águas Abertas', sector: 'CSB', isMajor: false, startDate: '2027-05-03', endDate: '2027-05-21', weight: 1.5, hasGroups: true, groupCount: 2, qualifyPerGroup: 2, toWin: 2, finalToWin: 3, target: 11 },
+    { id: 't-prj-classic', name: 'PRJ Classic', sector: 'PRJ', isMajor: false, startDate: '2027-07-05', endDate: '2027-07-23', weight: 1.5, hasGroups: false, groupCount: 2, qualifyPerGroup: 2, toWin: 2, finalToWin: 3, target: 11 },
+    { id: 't-ouvidoria-open', name: 'Ouvidoria Open', sector: 'OUVIDORIA', isMajor: false, startDate: '2027-08-16', endDate: '2027-09-03', weight: 1.5, hasGroups: false, groupCount: 2, qualifyPerGroup: 2, toWin: 2, finalToWin: 3, target: 11 },
+    { id: 't-wwt-arce', name: 'WWT ARCE', sector: 'GERAL', isMajor: true, startDate: '2027-10-04', endDate: '2027-10-29', weight: 2.5, hasGroups: true, groupCount: 2, qualifyPerGroup: 2, toWin: 2, finalToWin: 3, target: 11 },
+    { id: 't-gaf-smash', name: 'GAF Grand Smash', sector: 'GAF', isMajor: false, startDate: '2027-11-15', endDate: '2027-12-03', weight: 1.5, hasGroups: true, groupCount: 2, qualifyPerGroup: 2, toWin: 2, finalToWin: 3, target: 11 }
   ];
 
-  const COLS = ['players', 'matches', 'tournaments', 'config', 'backups'];
-  const data = { players: [], matches: [], tournaments: [], config: [], backups: [] };
+  const DEFAULT_CONFIG = {
+    liga: { toWin: 2, target: 11, turns: 1, perDay: 3 },
+    weights: { amistoso: 0.7, liga: 1.0, setor: 1.5, wwt: 2.5, sfBonus: 1.1, finalBonus: 1.2 }
+  };
 
-  let fbApp = null, fbAuth = null, fbDb = null, fbUser = null, useFirebase = false;
-  let appId = typeof __app_id !== 'undefined' ? __app_id : 'pingparce-arce';
-  let localAdminUnlocked = false;
+  /* ------------------------------------------------------------------------
+   * ESTADO DA APLICAÇÃO
+   * ------------------------------------------------------------------------ */
+  let state = emptyState();
+  let ghCfg = loadLS(LS_GHCFG, { ...DEFAULT_GH });
+  let ghToken = loadLS(LS_TOKEN, '');
+  let ghSha = null;
+  let adminMode = false;
+  let dirtyCount = loadLS(LS_DIRTY, 0);
+  let autoPublish = loadLS(LS_AUTO, false);
+  let syncLabel = 'Carregando…';
   let ready = false;
+  let publishing = false;
 
-  // UI State
+  // UI
   let tab = 'inicio';
   let order = 'pts';
   let filterSector = 'TODOS';
-  let searchQ = '';
   let calYear = 2027;
   let openTId = '';
-  let tSubTab = 'cfg'; // cfg | grupos | ko
-  let gameFilterComp = 'TODOS';
-  let gameFilterStatus = 'TODOS';
-  let gameFilterPlayer = 'TODOS';
+  let tSub = 'cfg'; // cfg | grupos | ko | resumo
+  let gameComp = 'TODOS';
+  let gameStatus = 'TODOS';
   let statSel = '';
   let h2h = ['', ''];
 
-  /* --------------------------------------------------------------------------
-   * UTILITÁRIOS DOM & FORMATADORES
-   * -------------------------------------------------------------------------- */
+  function emptyState() {
+    return {
+      players: [],
+      matches: [],
+      tournaments: [],
+      config: JSON.parse(JSON.stringify(DEFAULT_CONFIG)),
+      updatedAt: null
+    };
+  }
+
+  /* ------------------------------------------------------------------------
+   * UTILITÁRIOS DOM, BASE64 UTF-8 SEGURO & STORAGE
+   * ------------------------------------------------------------------------ */
   const $ = id => document.getElementById(id);
-  const el = (tag, props, ...kids) => {
+  function el(tag, props, ...kids) {
     const e = document.createElement(tag);
     for (const k in props || {}) {
       const v = props[k];
       if (k.startsWith('on')) e[k] = v;
       else if (k === 'className') e.className = v;
-      else if (k === 'html') e.innerHTML = v;
       else if (k in e && k !== 'list' && k !== 'style') e[k] = v;
       else e.setAttribute(k, v);
     }
     e.append(...kids.flat().filter(x => x !== null && x !== undefined && x !== false));
     return e;
-  };
-  const btn = (text, fn, cls) => el('button', { type: 'button', className: cls || '', onclick: fn }, text);
+  }
+  const btn = (txt, fn, cls) => el('button', { type: 'button', className: cls || '', onclick: fn }, txt);
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const upper = s => String(s || '').trim().toUpperCase();
   const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const br = s => s ? s.split('-').reverse().join('/') : 'sem data';
   const brShort = s => s ? s.slice(8, 10) + '/' + s.slice(5, 7) : '—';
-  const upper = s => String(s || '').trim().toUpperCase();
-  const loadLS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-  const saveLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-  const showErr = msg => { $('errBar').textContent = msg || ''; };
-
-  const getPlayer = id => data.players.find(p => p.id === id);
-  const pName = id => upper((getPlayer(id) || {}).name || 'A DEFINIR');
-  const getWeights = () => ({ ...DEFAULT_WEIGHTS, ...(data.config.find(c => c.id === 'weights') || {}) });
-  const getLiga = () => ({ ...DEFAULT_LIGA, ...(data.config.find(c => c.id === 'liga') || {}) });
-  const getMeta = () => data.config.find(c => c.id === 'meta') || {};
-
-  const isAdmin = () => {
-    if (!useFirebase) return localAdminUnlocked;
-    if (!fbUser) return false;
-    const meta = getMeta();
-    if (!meta.adminUid) return false;
-    return fbUser.uid === meta.adminUid || (fbUser.email && fbUser.email === meta.adminEmail);
+  const brDateTime = ts => {
+    const d = ts ? new Date(ts) : new Date();
+    return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
   };
-
-  function sectorPill(sector) {
-    const s = upper(sector || 'OUTRO');
-    const c = SECTOR_COLORS[s] || SECTOR_COLORS['OUTRO'];
-    return el('span', { className: 'pill', style: `background:${c}20; color:${c}; border:1px solid ${c}44;` }, s);
+  function loadLS(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } }
+  function saveLS(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  function delLS(k) { try { localStorage.removeItem(k); } catch {} }
+  function setErr(m) { $('errBar').textContent = m || ''; }
+  let toastTimer = null;
+  function toast(m) {
+    const t = $('toast'); t.textContent = m; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3600);
   }
 
-  function avatarEl(p, large = false) {
-    const cls = large ? 'avatar avatar-lg' : 'avatar';
-    if (p && p.photo) {
-      const img = el('img', { src: p.photo, alt: upper(p.name), className: cls });
-      img.onerror = () => img.replaceWith(initialsAvatar(p, cls));
-      return img;
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function base64ToUtf8(b64) {
+    const clean = b64.replace(/\s+/g, '');
+    const bin = atob(clean);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+
+  function payloadJsonString() {
+    const clean = {
+      players: state.players,
+      matches: state.matches,
+      tournaments: state.tournaments,
+      config: state.config,
+      updatedAt: state.updatedAt || Date.now()
+    };
+    return JSON.stringify(clean, null, 2);
+  }
+  function payloadSizeKB() {
+    return (new Blob([payloadJsonString()]).size / 1024).toFixed(1);
+  }
+
+  function normalizeState(obj) {
+    if (!obj || typeof obj !== 'object') return emptyState();
+    return {
+      players: Array.isArray(obj.players) ? obj.players.map(p => ({ ...p, name: upper(p.name) })) : [],
+      matches: Array.isArray(obj.matches) ? obj.matches : [],
+      tournaments: Array.isArray(obj.tournaments) ? obj.tournaments : [],
+      config: {
+        liga: { ...DEFAULT_CONFIG.liga, ...(obj.config?.liga || {}) },
+        weights: { ...DEFAULT_CONFIG.weights, ...(obj.config?.weights || {}) }
+      },
+      updatedAt: obj.updatedAt || null
+    };
+  }
+
+  function markDirty(msg) {
+    state.updatedAt = Date.now();
+    dirtyCount++;
+    saveLS(LS_DRAFT, state);
+    saveLS(LS_DIRTY, dirtyCount);
+    if (msg) toast(msg);
+    render();
+    if (adminMode && ghToken && autoPublish && !publishing) {
+      publishToGitHub(true);
     }
-    return initialsAvatar(p, cls);
-  }
-  function initialsAvatar(p, cls) {
-    const n = upper(p?.name || '?');
-    const parts = n.split(/\s+/).filter(Boolean);
-    const ini = parts.length >= 2 ? parts[0][0] + parts[1][0] : n.slice(0, 2);
-    const bg = SECTOR_COLORS[upper(p?.sector)] || '#08684a';
-    return el('span', { className: cls, style: `background:${bg};` }, ini);
-  }
-  function playerLink(id) {
-    const p = getPlayer(id);
-    if (!p) return el('span', { className: 'mut' }, 'A DEFINIR');
-    return el('button', { type: 'button', className: 'player-link', onclick: () => openProfileModal(p.id) },
-      avatarEl(p), el('span', { className: 'uppercase-name' }, upper(p.name)));
   }
 
-  /* --------------------------------------------------------------------------
-   * COMPRESSÃO DE FOTO NO CANVAS (240x240 JPEG)
-   * -------------------------------------------------------------------------- */
-  function compressImage(file) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onerror = () => reject('Erro ao ler imagem.');
-      reader.onload = ev => {
-        const img = new Image();
-        img.onerror = () => reject('Arquivo de imagem inválido.');
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const size = 240;
-          canvas.width = size; canvas.height = size;
-          const ctx = canvas.getContext('2d');
-          const min = Math.min(img.width, img.height);
-          const sx = (img.width - min) / 2;
-          const sy = (img.height - min) / 2;
-          ctx.drawImage(img, sx, sy, min, min, 0, 0, size, size);
-          resolve(canvas.toDataURL('image/jpeg', 0.78));
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
+  /* ------------------------------------------------------------------------
+   * INTEGRAÇÃO GITHUB API (LEITURA PÚBLICA + ESCRITA ADMIN)
+   * ------------------------------------------------------------------------ */
+  function ghHeaders(token) {
+    const h = { 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+    if (token) h['Authorization'] = `Bearer ${token}`;
+    return h;
   }
 
-  /* --------------------------------------------------------------------------
-   * PERSISTÊNCIA (FIREBASE FIRESTORE + FALLBACK LOCALSTORAGE)
-   * -------------------------------------------------------------------------- */
-  async function writeDoc(col, id, value) {
-    showErr('');
+  async function loadPublicDados() {
     try {
-      if (useFirebase && fbDb && fbUser) {
-        const ref = doc(fbDb, 'artifacts', appId, 'public', 'data', col, id);
-        if (value === null) await deleteDoc(ref);
-        else await setDoc(ref, value);
-      } else {
-        const list = data[col].filter(x => x.id !== id);
-        if (value !== null) list.push({ id, ...value });
-        data[col] = list;
-        saveLS('pp3-' + col, list);
-        render();
-      }
+      const r = await fetch('./dados.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const txt = await r.text();
+      const parsed = txt.trim() ? JSON.parse(txt) : {};
+      state = normalizeState(parsed);
+      syncLabel = 'Modo visualização · GitHub';
       return true;
-    } catch (e) {
-      console.error(e);
-      showErr('Não foi possível salvar. Verifique permissões de Admin ou conexão.');
+    } catch {
+      const draft = loadLS(LS_DRAFT, null);
+      if (draft) {
+        state = normalizeState(draft);
+        syncLabel = 'Modo local (rascunho)';
+      } else {
+        state = emptyState();
+        syncLabel = 'Modo visualização (sem dados.json)';
+      }
       return false;
     }
   }
 
-  async function ensureDefaultTournaments() {
-    if (data.tournaments.length === 0) {
-      for (const t of OFFICIAL_TOURNAMENTS) {
-        const { id, ...rest } = t;
-        data.tournaments.push(t);
-        if (!useFirebase) saveLS('pp3-tournaments', data.tournaments);
+  async function validateAndLoadAdmin(token, silent = false) {
+    setErr('');
+    const { owner, repo, branch, path } = ghCfg;
+    try {
+      const repoResp = await fetch(`https://api.github.com/repos/${owner}/${repo}`, { headers: ghHeaders(token) });
+      if (repoResp.status === 401) throw new Error('Token inválido ou expirado (401).');
+      if (repoResp.status === 403) throw new Error('Sem permissão de acesso (403). Verifique "Contents: Read and write".');
+      if (repoResp.status === 404) throw new Error('Repositório não encontrado (404). Confira Owner e Repo.');
+      if (!repoResp.ok) throw new Error(`Erro GitHub (${repoResp.status}).`);
+      const repoInfo = await repoResp.json();
+      if (repoInfo.permissions && repoInfo.permissions.push === false) {
+        throw new Error('Este token não tem permissão de escrita (push) no repositório.');
       }
+
+      const cResp = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}?ref=${branch}&t=${Date.now()}`, { headers: ghHeaders(token), cache: 'no-store' });
+      let remoteState = emptyState();
+      if (cResp.status === 404) {
+        ghSha = null;
+      } else if (cResp.ok) {
+        const meta = await cResp.json();
+        ghSha = meta.sha || null;
+        let b64 = meta.content || '';
+        if (!b64 && ghSha) {
+          const blobResp = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/blobs/${ghSha}`, { headers: ghHeaders(token) });
+          if (blobResp.ok) {
+            const blob = await blobResp.json();
+            b64 = blob.content || '';
+          }
+        }
+        const txt = b64 ? base64ToUtf8(b64) : '{}';
+        remoteState = normalizeState(txt.trim() ? JSON.parse(txt) : {});
+      } else {
+        throw new Error(`Erro ao ler ${path} (${cResp.status}).`);
+      }
+
+      adminMode = true;
+      syncLabel = 'Modo Admin · GitHub';
+
+      if (dirtyCount > 0 && !silent) {
+        openDialog('Rascunho local encontrado', [
+          el('p', null, `Existem ${dirtyCount} alteração(ões) local(is) ainda não publicada(s). O que deseja fazer?`)
+        ], async () => {
+          state = remoteState;
+          dirtyCount = 0; saveLS(LS_DIRTY, 0); saveLS(LS_DRAFT, state);
+          render();
+          toast('Versão do GitHub carregada.');
+        }, 'Recarregar versão do GitHub', false, 'Manter alterações locais');
+      } else if (dirtyCount === 0) {
+        state = remoteState;
+        saveLS(LS_DRAFT, state);
+      }
+      render();
+      return { ok: true };
+    } catch (e) {
+      if (!silent) setErr(e.message || 'Erro ao conectar no GitHub.');
+      return { ok: false, error: e.message };
     }
   }
 
-  /* --------------------------------------------------------------------------
-   * MOTOR DE NOTA (ELO PONDERADO 0-100) & ESTATÍSTICAS
-   * -------------------------------------------------------------------------- */
+  async function publishToGitHub(isAuto = false) {
+    if (!ghToken || !adminMode || publishing) return;
+    publishing = true; setErr(''); render();
+    const { owner, repo, branch, path } = ghCfg;
+    try {
+      const jsonStr = payloadJsonString();
+      const content = utf8ToBase64(jsonStr);
+      const body = {
+        message: `PingPARCE: atualizar dados (${brDateTime()})`,
+        content,
+        branch,
+        ...(ghSha ? { sha: ghSha } : {})
+      };
+      const resp = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}`, {
+        method: 'PUT',
+        headers: { ...ghHeaders(ghToken), 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      if (resp.status === 409) {
+        throw new Error('Conflito de versão (409): o arquivo foi alterado em outro lugar. Clique em "Recarregar do GitHub".');
+      }
+      if (resp.status === 401 || resp.status === 403) {
+        throw new Error('Token inválido, expirado ou sem permissão Contents: Read and write.');
+      }
+      if (!resp.ok) {
+        throw new Error(`Falha ao publicar (HTTP ${resp.status}).`);
+      }
+      const out = await resp.json();
+      ghSha = out.content?.sha || ghSha;
+      dirtyCount = 0;
+      saveLS(LS_DIRTY, 0);
+      saveLS(LS_DRAFT, state);
+      toast('Publicado no GitHub! O link público atualiza em ~1 a 2 minutos.');
+    } catch (e) {
+      setErr(e.message || 'Erro ao publicar no GitHub.');
+      if (!isAuto) toast('Erro ao publicar. Veja o aviso em vermelho.');
+    }
+    publishing = false;
+    render();
+  }
+
+  /* ------------------------------------------------------------------------
+   * DIÁLOGOS
+   * ------------------------------------------------------------------------ */
+  function openDialog(title, nodes, onSave, saveLabel = 'Salvar', wide = false, cancelLabel = 'Cancelar') {
+    const dlg = $('dlg');
+    dlg.className = wide ? 'wide' : '';
+    const msg = el('p', { className: 'err', role: 'alert' });
+    const btns = [];
+    if (onSave) {
+      const ok = btn(saveLabel, async () => {
+        ok.disabled = true;
+        const e = await onSave();
+        ok.disabled = false;
+        if (e) msg.textContent = e;
+        else dlg.close();
+      }, 'pri');
+      btns.push(ok);
+    }
+    btns.push(btn(onSave ? cancelLabel : 'Fechar', () => dlg.close()));
+    dlg.replaceChildren(
+      el('div', { className: 'row', style: 'justify-content:space-between; margin-bottom:10px;' },
+        el('h2', { style: 'margin:0; font-size:1.25rem; font-weight:800;' }, title),
+        btn('✕', () => dlg.close(), 'sm')
+      ),
+      ...nodes.flat().filter(Boolean),
+      msg,
+      el('div', { className: 'row', style: 'margin-top:12px; justify-content:flex-end;' }, ...btns)
+    );
+    dlg.showModal();
+  }
+
+  function openAdminModal() {
+    const tokenIn = el('input', { type: 'password', value: ghToken || '', placeholder: 'github_pat_... (salvo só neste navegador)', autocomplete: 'off' });
+    const keepChk = el('input', { type: 'checkbox', checked: !!ghToken });
+    const ownerIn = el('input', { value: ghCfg.owner });
+    const repoIn = el('input', { value: ghCfg.repo });
+    const branchIn = el('input', { value: ghCfg.branch });
+    const pathIn = el('input', { value: ghCfg.path });
+
+    const body = [
+      el('div', { className: 'card', style: 'background:var(--card-alt); margin-bottom:10px;' },
+        el('div', null, el('strong', null, 'Status: '), adminMode ? '🔓 Modo Admin ativo' : '🔒 Modo Visualização (somente leitura)'),
+        el('div', { className: 'mut' }, `Tamanho atual do dados.json: ${payloadSizeKB()} KB · ${state.players.length} jogadores · ${state.matches.length} jogos`)
+      ),
+      el('div', { className: 'field' },
+        el('label', null, 'Fine-grained Personal Access Token (nunca é salvo no HTML nem no dados.json)'),
+        tokenIn
+      ),
+      el('label', { className: 'chk', style: 'margin-bottom:12px;' }, keepChk, 'Manter conectado neste navegador'),
+      el('details', { className: 'card', style: 'margin-bottom:10px;' },
+        el('summary', { style: 'cursor:pointer; font-weight:700;' }, '⚙️ Configuração do repositório GitHub'),
+        el('div', { className: 'grid-2', style: 'margin-top:8px;' },
+          el('div', { className: 'field' }, el('label', null, 'Owner'), ownerIn),
+          el('div', { className: 'field' }, el('label', null, 'Repo'), repoIn),
+          el('div', { className: 'field' }, el('label', null, 'Branch'), branchIn),
+          el('div', { className: 'field' }, el('label', null, 'Arquivo'), pathIn)
+        )
+      ),
+      el('div', { className: 'row' },
+        btn('⬇️ Baixar backup (.json)', downloadBackup, 'sm'),
+        adminMode ? el('label', { style: 'margin:0; cursor:pointer;' },
+          el('span', { style: 'display:inline-flex; align-items:center; padding:6px 10px; border:1px solid var(--line); border-radius:10px; font-size:0.82rem; font-weight:600;' }, '⬆️ Importar backup (.json)'),
+          el('input', { type: 'file', accept: '.json', style: 'display:none;', onchange: importBackup })
+        ) : null,
+        adminMode ? btn('🚪 Sair do Admin (remover token)', () => {
+          ghToken = ''; adminMode = false; delLS(LS_TOKEN);
+          syncLabel = 'Modo visualização · GitHub';
+          $('dlg').close(); render(); toast('Token removido. Modo somente leitura ativo.');
+        }, 'sm danger') : null
+      )
+    ];
+
+    openDialog('Área Admin — GitHub', body, async () => {
+      ghCfg = {
+        owner: ownerIn.value.trim() || DEFAULT_GH.owner,
+        repo: repoIn.value.trim() || DEFAULT_GH.repo,
+        branch: branchIn.value.trim() || DEFAULT_GH.branch,
+        path: pathIn.value.trim() || DEFAULT_GH.path
+      };
+      saveLS(LS_GHCFG, ghCfg);
+      const t = tokenIn.value.trim();
+      if (!t) return 'Cole o Fine-grained Personal Access Token.';
+      const res = await validateAndLoadAdmin(t, false);
+      if (!res.ok) return res.error;
+      ghToken = t;
+      if (keepChk.checked) saveLS(LS_TOKEN, t); else delLS(LS_TOKEN);
+      toast('Conectado como Admin no GitHub!');
+    }, adminMode ? 'Reconectar / Validar' : 'Entrar como Admin', true);
+  }
+
+  function downloadBackup() {
+    const blob = new Blob([payloadJsonString()], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `pingparce-backup-${iso(new Date())}.json`;
+    a.click();
+  }
+  function importBackup(ev) {
+    const f = ev.target.files[0]; if (!f) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        const obj = JSON.parse(e.target.result);
+        state = normalizeState(obj);
+        markDirty('Backup importado! Clique em "Publicar no GitHub".');
+        $('dlg').close();
+      } catch { setErr('Arquivo JSON inválido.'); }
+    };
+    reader.readAsText(f);
+  }
+
+  /* ------------------------------------------------------------------------
+   * REGRAS, ELO PONDERADO (0–100) & ESTATÍSTICAS
+   * ------------------------------------------------------------------------ */
+  const getPlayer = id => state.players.find(p => p.id === id);
+  const pName = id => id === 'BYE' ? 'BYE' : upper((getPlayer(id) || {}).name || 'A DEFINIR');
   const parseSets = m => (m.sets || []).map(s => s.split('-').map(Number));
   const setsWon = m => {
     if (m.wo) return m.wo === m.a ? [1, 0] : [0, 1];
@@ -490,1197 +741,923 @@
     return [s.filter(x => x[0] > x[1]).length, s.filter(x => x[1] > x[0]).length];
   };
   const pointsSum = m => m.wo ? [0, 0] : parseSets(m).reduce((t, s) => [t[0] + s[0], t[1] + s[1]], [0, 0]);
-  const matchWinner = m => {
+  const winner = m => {
     if (!m) return null;
     if (m.wo) return m.wo;
     if (!m.sets || !m.sets.length) return null;
     const w = setsWon(m);
     return w[0] > w[1] ? m.a : m.b;
   };
-  const playedMatches = () => data.matches.filter(m => (m.sets && m.sets.length) || m.wo).sort((a, b) => (a.ts || 0) - (b.ts || 0));
-  const calcNota = r => Math.round(100 / (1 + 10 ** ((1000 - r) / 400)));
+  const played = () => state.matches.filter(m => (m.sets && m.sets.length) || m.wo).sort((a, b) => (a.ts || 0) - (b.ts || 0) || (a.date || '').localeCompare(b.date || ''));
+  const toNota = r => Math.round(100 / (1 + 10 ** ((1000 - r) / 400)));
 
-  function getMatchWeight(m) {
-    const w = getWeights();
+  function matchWeight(m) {
+    const w = state.config.weights;
     if (m.comp === 'amistoso') return w.amistoso;
     if (m.comp === 'liga') return w.liga;
-    const t = data.tournaments.find(x => x.id === m.comp);
-    if (!t) return w.setor;
-    let base = typeof t.weight === 'number' ? t.weight : (t.isMajor ? w.wwt : w.setor);
-    if (m.stage === 'final' && t.isMajor) base *= (w.finalBonus || 1);
+    const t = state.tournaments.find(x => x.id === m.comp);
+    let base = t ? (Number(t.weight) || (t.isMajor ? w.wwt : w.setor)) : w.setor;
+    if (m.stage === 'sf') base *= (w.sfBonus || 1.1);
+    if (m.stage === 'final') base *= (w.finalBonus || 1.2);
     return Number(base.toFixed(2));
   }
 
-  function computeStats(filterList) {
+  function computeAll() {
     const map = {};
-    for (const p of data.players) {
+    for (const p of state.players) {
       map[p.id] = {
-        id: p.id, name: upper(p.name), sector: p.sector || 'OUTRO', photo: p.photo || '',
+        id: p.id, name: upper(p.name), sector: upper(p.sector || 'OUTRO'), photo: p.photo || '',
         r: 1000, nota: 50, j: 0, v: 0, d: 0, sp: 0, sc: 0, pm: 0, ps: 0,
-        seq: [], hist: [{ n: 50, t: false, label: 'Início' }], all: 0, titles: 0, podiums: []
+        seq: [], hist: [50], all: 0, titles: 0, vices: 0, thirds: 0
       };
     }
-    const inList = new Set((filterList || []).map(m => m.id));
+    const deltas = {}; // matchId -> { a: +3, b: -3 }
+    const ligaMap = {};
+    for (const p of state.players) ligaMap[p.id] = { ...map[p.id] };
 
-    for (const m of playedMatches()) {
+    for (const m of played()) {
       const a = map[m.a], b = map[m.b];
       if (!a || !b) continue;
-      const w = setsWon(m), pt = pointsSum(m), aw = matchWinner(m) === m.a ? 1 : 0;
-      const isTourn = m.comp !== 'liga' && m.comp !== 'amistoso';
+      const w = setsWon(m), pt = pointsSum(m), aw = winner(m) === m.a ? 1 : 0;
+      const ptTot = pt[0] + pt[1];
+      const margin = ptTot > 0 ? 0.75 + Math.abs(pt[0] - pt[1]) / ptTot : 1;
+      const exp = 1 / (1 + 10 ** ((b.r - a.r) / 400));
+      const wt = matchWeight(m);
+      const ka = a.all < 5 ? 60 : 30;
+      const kb = b.all < 5 ? 60 : 30;
 
-      if (!m.wo || m.woAffectsNota) {
-        const exp = 1 / (1 + 10 ** ((b.r - a.r) / 400));
-        const ptTotal = pt[0] + pt[1];
-        const margin = ptTotal > 0 ? 0.75 + Math.abs(pt[0] - pt[1]) / ptTotal : 1;
-        const compW = getMatchWeight(m);
-        const ka = a.all < 5 ? 60 : 30;
-        const kb = b.all < 5 ? 60 : 30;
-        a.r += ka * compW * margin * (aw - exp);
-        b.r -= kb * compW * margin * (aw - exp);
-      }
+      const oldNA = toNota(a.r), oldNB = toNota(b.r);
+      a.r += ka * wt * margin * (aw - exp);
+      b.r -= kb * wt * margin * (aw - exp);
+      deltas[m.id] = { a: toNota(a.r) - oldNA, b: toNota(b.r) - oldNB };
 
       [[a, 0, aw], [b, 1, 1 - aw]].forEach(([p, i, win]) => {
-        p.all++;
-        p.hist.push({ n: calcNota(p.r), t: isTourn, label: m.date || '' });
-        if (!inList.has(m.id)) return;
-        p.j++;
-        win ? p.v++ : p.d++;
-        p.sp += w[i]; p.sc += w[1 - i];
-        p.pm += pt[i]; p.ps += pt[1 - i];
-        p.seq.push(win ? 'V' : 'D');
+        p.all++; p.j++; win ? p.v++ : p.d++;
+        p.sp += w[i]; p.sc += w[1 - i]; p.pm += pt[i]; p.ps += pt[1 - i];
+        p.seq.push(win ? 'V' : 'D'); p.hist.push(toNota(p.r));
+        if (m.comp === 'liga') {
+          const lp = ligaMap[p.id];
+          lp.j++; win ? lp.v++ : lp.d++;
+          lp.sp += w[i]; lp.sc += w[1 - i]; lp.pm += pt[i]; lp.ps += pt[1 - i];
+          lp.seq.push(win ? 'V' : 'D');
+        }
       });
     }
 
-    // Count titles/podiums from tournaments
-    for (const t of data.tournaments) {
-      const pod = getTournamentPodium(t);
-      if (pod.champion && map[pod.champion]) {
-        map[pod.champion].titles++;
-        map[pod.champion].podiums.push({ tName: t.name, place: 1, major: !!t.isMajor });
-      }
-      if (pod.runnerUp && map[pod.runnerUp]) map[pod.runnerUp].podiums.push({ tName: t.name, place: 2, major: !!t.isMajor });
-      if (pod.third && map[pod.third]) map[pod.third].podiums.push({ tName: t.name, place: 3, major: !!t.isMajor });
+    for (const t of state.tournaments) {
+      const pod = getPodium(t);
+      if (pod.champion && map[pod.champion]) map[pod.champion].titles++;
+      if (pod.runnerUp && map[pod.runnerUp]) map[pod.runnerUp].vices++;
+      if (pod.third && map[pod.third]) map[pod.third].thirds++;
     }
 
     for (const p of Object.values(map)) {
-      p.nota = calcNota(p.r);
-      p.pts = p.v * 3;
-      p.apr = p.j ? Math.round(100 * p.v / p.j) : 0;
+      p.nota = toNota(p.r); p.pts = p.v * 3; p.apr = p.j ? Math.round(100 * p.v / p.j) : 0;
+      const lp = ligaMap[p.id];
+      lp.nota = p.nota; lp.all = p.all; lp.pts = lp.v * 3; lp.apr = lp.j ? Math.round(100 * lp.v / lp.j) : 0;
     }
-    return Object.values(map);
+    return { all: Object.values(map), liga: Object.values(ligaMap), deltas };
   }
 
   const byPts = (a, b) => b.pts - a.pts || b.v - a.v || (b.sp - b.sc) - (a.sp - a.sc) || (b.pm - b.ps) - (a.pm - a.ps) || a.name.localeCompare(b.name);
   const byNota = (a, b) => b.r - a.r || a.name.localeCompare(b.name);
+  const streakTxt = q => { if (!q.length) return '—'; const l = q[q.length - 1]; let n = 0; while (q[q.length - 1 - n] === l) n++; return n + l; };
 
-  function getTournamentPodium(t) {
+  function getPodium(t) {
     const brk = t.bracket || {};
-    const finalM = brk.finalId ? data.matches.find(m => m.id === brk.finalId) : null;
-    const thirdM = brk.thirdId ? data.matches.find(m => m.id === brk.thirdId) : null;
-    const champion = finalM ? matchWinner(finalM) : null;
-    const runnerUp = champion ? (champion === finalM.a ? finalM.b : finalM.a) : null;
-    const third = thirdM ? matchWinner(thirdM) : null;
+    const fm = brk.finalId ? state.matches.find(m => m.id === brk.finalId) : null;
+    const tm = brk.thirdId ? state.matches.find(m => m.id === brk.thirdId) : null;
+    const champion = fm ? winner(fm) : null;
+    const runnerUp = champion ? (champion === fm.a ? fm.b : fm.a) : null;
+    const third = tm ? winner(tm) : null;
     return { champion, runnerUp, third };
   }
 
-  /* --------------------------------------------------------------------------
-   * DIÁLOGOS & MODAIS
-   * -------------------------------------------------------------------------- */
-  function openDialog(title, nodes, onSave, saveLabel = 'Salvar', wide = false) {
-    const dlg = $('dlg');
-    dlg.className = wide ? 'wide' : '';
-    const msg = el('p', { className: 'err', role: 'alert' });
-    const buttons = [];
-    if (onSave) {
-      const ok = btn(saveLabel, async () => {
-        ok.disabled = true;
-        const errText = await onSave();
-        ok.disabled = false;
-        if (errText) msg.textContent = errText;
-        else dlg.close();
-      }, 'pri');
-      buttons.push(ok);
+  /* ------------------------------------------------------------------------
+   * COMPONENTES VISUAIS: AVATAR, BADGE SETOR, GRÁFICO SVG
+   * ------------------------------------------------------------------------ */
+  function sectorBadge(sector) {
+    const s = upper(sector || 'OUTRO');
+    const c = SECTOR_COLORS[s] || SECTOR_COLORS['OUTRO'];
+    return el('span', { className: 'pill', style: `background:${c}20; color:${c}; border:1px solid ${c}44;` }, s);
+  }
+  function avatarEl(p, lg = false) {
+    const cls = lg ? 'avatar avatar-lg' : 'avatar';
+    if (p?.photo) {
+      const img = el('img', { src: p.photo, alt: upper(p.name), className: cls });
+      img.onerror = () => img.replaceWith(fallbackAvatar(p, cls));
+      return img;
     }
-    buttons.push(btn(onSave ? 'Cancelar' : 'Fechar', () => dlg.close()));
-    dlg.replaceChildren(
-      el('div', { className: 'row', style: 'justify-content:space-between; margin-bottom:10px;' },
-        el('h2', { className: 'font-sport', style: 'font-size:1.5rem; margin:0;' }, title),
-        btn('✕', () => dlg.close(), 'sm')
-      ),
-      ...nodes.flat().filter(Boolean),
-      msg,
-      el('div', { className: 'row', style: 'margin-top:12px; justify-content:flex-end;' }, ...buttons)
-    );
-    dlg.showModal();
+    return fallbackAvatar(p, cls);
+  }
+  function fallbackAvatar(p, cls) {
+    const n = upper(p?.name || '?');
+    const parts = n.split(/\s+/).filter(Boolean);
+    const ini = parts.length >= 2 ? parts[0][0] + parts[1][0] : n.slice(0, 2);
+    const bg = SECTOR_COLORS[upper(p?.sector)] || '#08684a';
+    return el('span', { className: cls, style: `background:${bg};` }, ini);
+  }
+  function playerBtn(id) {
+    const p = getPlayer(id);
+    if (!p) return el('span', { className: 'mut' }, id === 'BYE' ? 'BYE' : 'A DEFINIR');
+    return el('button', { type: 'button', className: 'player-btn', onclick: () => openProfile(id) },
+      avatarEl(p), el('span', { className: 'uppercase' }, upper(p.name)));
   }
 
-  /* --------------------------------------------------------------------------
-   * MODAL: ADMIN, LOGIN, REGRAS FIRESTORE & BACKUP
-   * -------------------------------------------------------------------------- */
-  function openAdminModal() {
-    const meta = getMeta();
-    const body = [];
+  function compressPhoto(file) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onerror = () => rej('Erro ao ler imagem.');
+      r.onload = ev => {
+        const img = new Image();
+        img.onerror = () => rej('Imagem inválida.');
+        img.onload = () => {
+          const c = document.createElement('canvas'); c.width = 200; c.height = 200;
+          const ctx = c.getContext('2d');
+          const m = Math.min(img.width, img.height);
+          ctx.drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, 200, 200);
+          res(c.toDataURL('image/jpeg', 0.72));
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(file);
+    });
+  }
 
-    if (!useFirebase) {
-      body.push(el('div', { className: 'card', style: 'background:var(--gold-soft); border-color:var(--gold);' },
-        el('strong', null, 'Modo Local (Offline / Sem Firebase)'),
-        el('p', { className: 'mut', style: 'margin:4px 0 0;' }, 'Os dados estão sendo salvos neste navegador (localStorage). Você pode ativar a edição local abaixo ou exportar backups JSON.')
-      ));
-      const pinIn = el('input', { type: 'password', placeholder: 'Opcional: defina/digite um PIN local (padrão livre)' });
-      body.push(el('div', { className: 'row' },
-        localAdminUnlocked
-          ? btn('🔒 Sair do Modo Admin', () => { localAdminUnlocked = false; $('dlg').close(); render(); }, 'danger')
-          : btn('🔓 Desbloquear Edição Local', () => {
-              const savedPin = loadLS('pp3-local-pin', '');
-              if (savedPin && pinIn.value !== savedPin) { showErr('PIN incorreto.'); return; }
-              if (!savedPin && pinIn.value.trim()) saveLS('pp3-local-pin', pinIn.value.trim());
-              localAdminUnlocked = true; $('dlg').close(); render();
-            }, 'pri'),
-        !localAdminUnlocked ? pinIn : null
-      ));
-    } else {
-      if (fbUser) {
-        body.push(el('div', { className: 'card' },
-          el('div', null, 'Logado como: ', el('strong', null, fbUser.email || fbUser.uid)),
-          el('div', { className: 'mut' }, isAdmin() ? '✅ Você é o Administrador autorizado.' : (meta.adminUid ? '🔒 Somente visualização (outro Admin já está vinculado).' : 'Nenhum Admin definido ainda.')),
-          el('div', { className: 'row', style: 'margin-top:8px;' },
-            !meta.adminUid ? btn('👑 Reivindicar Admin (Único)', async () => {
-              await writeDoc('config', 'meta', { adminUid: fbUser.uid, adminEmail: fbUser.email || '' });
-              $('dlg').close(); render();
-            }, 'gold') : null,
-            btn('Sair (Logout)', async () => { await signOut(fbAuth); $('dlg').close(); render(); }, 'danger')
-          )
-        ));
-      } else {
-        const emailIn = el('input', { type: 'email', placeholder: 'E-mail' });
-        const passIn = el('input', { type: 'password', placeholder: 'Senha' });
-        body.push(el('div', { className: 'card' },
-          el('h3', { style: 'margin-top:0;' }, 'Login de Administrador'),
-          btn('Entrar com Google', async () => {
-            try { await signInWithPopup(fbAuth, new GoogleAuthProvider()); $('dlg').close(); render(); }
-            catch (e) { showErr('Falha no login Google: ' + e.message); }
-          }, 'pri'),
-          el('p', { className: 'mut', style: 'margin:10px 0 4px;' }, 'Ou entre com E-mail e Senha:'),
-          el('div', { className: 'grid-2' }, emailIn, passIn),
-          btn('Entrar com E-mail', async () => {
-            try { await signInWithEmailAndPassword(fbAuth, emailIn.value, passIn.value); $('dlg').close(); render(); }
-            catch (e) { showErr('Falha no login: ' + e.message); }
-          }, 'sm')
-        ));
-      }
+  function ratingSvg(vals) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const mk = (t, a, tx) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); if (tx !== undefined) e.textContent = tx; return e; };
+    const s = mk('svg', { viewBox: '0 0 600 180', className: 'chart' });
+    const x = i => 36 + i * 544 / Math.max(1, vals.length - 1);
+    const y = v => 155 - v * 1.35;
+    for (const v of [0, 50, 100]) {
+      s.append(mk('line', { x1: 36, x2: 580, y1: y(v), y2: y(v), stroke: 'var(--line)' }), mk('text', { x: 28, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mut)' }, v));
     }
-
-    // Backups & Export
-    body.push(el('div', { className: 'card' },
-      el('h3', { style: 'margin-top:0;' }, 'Backup & Exportação'),
-      el('div', { className: 'row' },
-        isAdmin() ? btn('☁️ Salvar Snapshot na Nuvem', async () => {
-          const payload = JSON.stringify({ players: data.players, matches: data.matches, tournaments: data.tournaments, config: data.config });
-          const id = 'bk-' + Date.now();
-          await writeDoc('backups', id, { at: Date.now(), label: new Date().toLocaleString('pt-BR'), counts: `${data.players.length} jog · ${data.matches.length} jogos`, payload });
-        }, 'pri') : null,
-        btn('⬇️ Exportar Backup (.json)', exportJsonBackup),
-        isAdmin() ? el('label', { style: 'margin:0; cursor:pointer;' },
-          el('span', { className: 'sm', style: 'display:inline-flex; align-items:center; padding:8px 12px; border:1px solid var(--line); border-radius:10px; font-weight:600;' }, '⬆️ Importar (.json)'),
-          el('input', { type: 'file', accept: '.json', style: 'display:none;', onchange: importJsonBackup })
-        ) : null,
-        btn('📊 Exportar Tabela (.csv)', exportCsvStandings)
-      ),
-      isAdmin() && data.players.length === 0 ? el('div', { style: 'margin-top:10px;' },
-        btn('✨ Carregar Dados de Exemplo', loadSampleData, 'gold')
-      ) : null
-    ));
-
-    if (data.backups.length) {
-      body.push(el('div', { className: 'card' },
-        el('h3', { style: 'margin-top:0;' }, 'Snapshots Salvos (' + data.backups.length + ')'),
-        ...data.backups.sort((a, b) => b.at - a.at).map(bk => el('div', { className: 'match-row' },
-          el('div', null, el('strong', null, bk.label), el('div', { className: 'mut' }, bk.counts || '')),
-          isAdmin() ? el('div', { className: 'row' },
-            btn('Restaurar', async () => {
-              const obj = JSON.parse(bk.payload);
-              await restoreFullData(obj);
-              $('dlg').close();
-            }, 'sm'),
-            btn('Excluir', () => writeDoc('backups', bk.id, null), 'sm danger')
-          ) : null
-        ))
-      ));
-    }
-
-    body.push(el('details', { className: 'card' },
-      el('summary', { style: 'cursor:pointer; font-weight:700;' }, '🔒 Regras recomendadas de Segurança (Firestore)'),
-      el('pre', { style: 'font-size:0.72rem; overflow-x:auto; background:var(--card-alt); padding:10px; border-radius:8px;' },
-`rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /artifacts/{appId}/public/data/{col}/{docId} {
-      allow read: if true;
-      allow write: if request.auth != null && (
-        request.auth.uid == get(/databases/$(database)/documents/artifacts/$(appId)/public/data/config/meta).data.adminUid
-        || !exists(/databases/$(database)/documents/artifacts/$(appId)/public/data/config/meta)
-      );
-    }
-  }
-}`)
-    ));
-
-    openDialog('Admin & Backup', body, null, 'Fechar', true);
+    s.append(mk('polyline', { points: vals.map((v, i) => `${x(i)},${y(v)}`).join(' '), fill: 'none', stroke: 'var(--acc)', 'stroke-width': 3 }));
+    vals.forEach((v, i) => s.append(mk('circle', { cx: x(i), cy: y(v), r: 3.5, fill: 'var(--ora)' })));
+    return s;
   }
 
-  function exportJsonBackup() {
-    const blob = new Blob([JSON.stringify({ app: 'PingPARCE', version: 3, exportedAt: new Date().toISOString(), players: data.players, matches: data.matches, tournaments: data.tournaments, config: data.config }, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `pingparce-backup-${iso(new Date())}.json`;
-    a.click();
-  }
-
-  function importJsonBackup(ev) {
-    const file = ev.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = async e => {
-      try {
-        const obj = JSON.parse(e.target.result);
-        if (!Array.isArray(obj.players) || !Array.isArray(obj.matches)) throw new Error('Formato inválido');
-        await restoreFullData(obj);
-        $('dlg').close();
-      } catch (err) {
-        showErr('Erro ao importar JSON: ' + err.message);
-      }
-    };
-    reader.readAsText(file);
-  }
-
-  async function restoreFullData(obj) {
-    for (const c of ['players', 'matches', 'tournaments', 'config']) {
-      if (!Array.isArray(obj[c])) continue;
-      if (useFirebase && fbDb) {
-        for (const item of obj[c]) {
-          const { id, ...rest } = item;
-          await writeDoc(c, id, rest);
-        }
-      } else {
-        data[c] = obj[c];
-        saveLS('pp3-' + c, obj[c]);
-      }
-    }
-    render();
-  }
-
-  function exportCsvStandings() {
-    const list = computeStats(playedMatches().filter(m => m.comp === 'liga')).sort(byPts);
-    const header = ['#', 'Jogador', 'Setor', 'P', 'J', 'V', 'D', 'SP', 'SC', 'SG', 'PM', 'PS', 'SPt', '%', 'Nota'];
-    const rows = list.map((p, i) => [i + 1, p.name, p.sector, p.pts, p.j, p.v, p.d, p.sp, p.sc, p.sp - p.sc, p.pm, p.ps, p.pm - p.ps, p.apr + '%', p.nota]);
-    const csv = [header, ...rows].map(r => r.join(';')).join('\n');
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-    a.download = `pingparce-tabela-${iso(new Date())}.csv`;
-    a.click();
-  }
-
-  async function loadSampleData() {
-    const samples = [
-      { id: 'p1', name: 'CARLOS MENDES', sector: 'CEE', style: 'Ofensivo', hand: 'Destro', racket: 'Butterfly Viscaria', bio: 'Ataque rápido na mesa.' },
-      { id: 'p2', name: 'ANA SOUZA', sector: 'CSB', style: 'All-around', hand: 'Destro', racket: 'DHS Hurricane', bio: 'Regularidade e defesa sólida.' },
-      { id: 'p3', name: 'RAFAEL LIMA', sector: 'PRJ', style: 'Clássico', hand: 'Canhoto', racket: 'Yasaka Ma Lin', bio: 'Saque com efeito.' },
-      { id: 'p4', name: 'MARIANA COSTA', sector: 'OUVIDORIA', style: 'Defensivo', hand: 'Destro', racket: 'Stiga Allround', bio: 'Nunca desiste de um ponto.' },
-      { id: 'p5', name: 'BRUNO ALVES', sector: 'GAF', style: 'Caneta', hand: 'Destro', racket: 'Nittaku Acoustic', bio: 'Forehand potente.' },
-      { id: 'p6', name: 'LUCAS FERREIRA', sector: 'TI/GOVERNANÇA', style: 'Ofensivo', hand: 'Destro', racket: 'Xiom Vega', bio: 'Foco no WWT ARCE.' }
-    ];
-    for (const p of samples) await writeDoc('players', p.id, { ...p, at: Date.now() });
-    const ms = [
-      { id: 'm1', a: 'p1', b: 'p2', comp: 'liga', toWin: 2, target: 11, date: '2027-01-12', sets: ['11-7', '11-8'], ts: Date.now() - 80000 },
-      { id: 'm2', a: 'p3', b: 'p4', comp: 'liga', toWin: 2, target: 11, date: '2027-01-14', sets: ['11-9', '7-11', '11-6'], ts: Date.now() - 60000 },
-      { id: 'm3', a: 'p5', b: 'p6', comp: 'liga', toWin: 2, target: 11, date: '2027-01-15', sets: ['8-11', '9-11'], ts: Date.now() - 40000 },
-      { id: 'm4', a: 'p1', b: 'p3', comp: 'liga', toWin: 2, target: 11, date: '2027-01-18', sets: ['11-5', '11-9'], ts: Date.now() - 20000 }
-    ];
-    for (const m of ms) await writeDoc('matches', m.id, m);
-    $('dlg').close();
-    render();
-  }
-
-  /* --------------------------------------------------------------------------
-   * MODAIS: JOGADOR, PERFIL & PLACAR
-   * -------------------------------------------------------------------------- */
+  /* ------------------------------------------------------------------------
+   * MODAIS: JOGADOR, PERFIL, PLACAR, REGRAS
+   * ------------------------------------------------------------------------ */
   function openPlayerForm(existing = null) {
+    if (!adminMode) return;
     const nm = el('input', { value: existing?.name || '', placeholder: 'NOME COMPLETO', style: 'text-transform:uppercase;' });
-    const secSel = el('select', null, ...SECTORS.map(s => el('option', { value: s }, s)));
-    secSel.value = SECTORS.includes(existing?.sector) ? existing.sector : (existing?.sector ? 'OUTRO' : 'CEE');
-    const secCustom = el('input', { value: SECTORS.includes(existing?.sector) ? '' : (existing?.sector || ''), placeholder: 'Digite o setor' });
-    secCustom.style.display = secSel.value === 'OUTRO' ? 'block' : 'none';
-    secSel.onchange = () => { secCustom.style.display = secSel.value === 'OUTRO' ? 'block' : 'none'; };
-
-    const nick = el('input', { value: existing?.nick || '', placeholder: 'Apelido (opcional)' });
-    const styleSel = el('select', null, ...['Ofensivo', 'Defensivo', 'All-around', 'Clássico', 'Caneta'].map(s => el('option', { value: s }, s)));
-    styleSel.value = existing?.style || 'All-around';
-    const handSel = el('select', null, el('option', { value: 'Destro' }, 'Destro'), el('option', { value: 'Canhoto' }, 'Canhoto'));
-    handSel.value = existing?.hand || 'Destro';
+    const sec = el('select', null, ...SECTORS.map(s => el('option', { value: s, selected: s === (existing?.sector || 'CEE') }, s)));
+    const style = el('input', { value: existing?.style || '', placeholder: 'Ex: Ofensivo / Clássico' });
     const racket = el('input', { value: existing?.racket || '', placeholder: 'Ex: Butterfly Viscaria' });
-    const bio = el('textarea', { value: existing?.bio || '', placeholder: 'Frase ou bio curta...' });
-
-    let photoData = existing?.photo || '';
-    const photoPreview = el('div', null, avatarEl({ name: nm.value || '?', sector: secSel.value, photo: photoData }, true));
-    const photoFile = el('input', { type: 'file', accept: 'image/*', onchange: async ev => {
+    const bio = el('textarea', { value: existing?.bio || '', placeholder: 'Bio ou observações (opcional)' });
+    let photo = existing?.photo || '';
+    const prev = el('div', null, avatarEl({ name: nm.value || '?', sector: sec.value, photo }, true));
+    const fileIn = el('input', { type: 'file', accept: 'image/*', onchange: async ev => {
       const f = ev.target.files[0]; if (!f) return;
-      photoData = await compressImage(f);
-      photoPreview.replaceChildren(avatarEl({ name: nm.value || '?', sector: secSel.value, photo: photoData }, true));
-    }});
-    const photoUrl = el('input', { value: photoData.startsWith('http') ? photoData : '', placeholder: 'Ou cole URL da foto', onchange: () => {
-      photoData = photoUrl.value.trim();
-      photoPreview.replaceChildren(avatarEl({ name: nm.value || '?', sector: secSel.value, photo: photoData }, true));
+      photo = await compressPhoto(f);
+      prev.replaceChildren(avatarEl({ name: nm.value || '?', sector: sec.value, photo }, true));
     }});
 
-    openDialog(existing ? 'Editar Perfil' : 'Inscrever Jogador', [
-      el('div', { className: 'row', style: 'margin-bottom:12px;' }, photoPreview,
+    openDialog(existing ? 'Editar Jogador' : 'Inscrever Jogador', [
+      el('div', { className: 'row', style: 'margin-bottom:10px;' }, prev,
         el('div', { style: 'flex:1;' },
-          el('label', { className: 'mut' }, 'Foto (recorte automático 240x240)'), photoFile, photoUrl,
-          btn('Remover foto', () => { photoData = ''; photoUrl.value = ''; photoPreview.replaceChildren(avatarEl({ name: nm.value || '?', sector: secSel.value }, true)); }, 'sm')
+          el('label', { className: 'mut' }, 'Foto (recorte 200×200 JPEG leve)'), fileIn,
+          btn('Remover foto', () => { photo = ''; prev.replaceChildren(avatarEl({ name: nm.value || '?', sector: sec.value }, true)); }, 'sm')
         )
       ),
       el('div', { className: 'grid-2' },
-        el('div', { className: 'field' }, el('label', null, 'Nome (sempre MAIÚSCULO)'), nm),
-        el('div', { className: 'field' }, el('label', null, 'Setor da ARCE'), secSel, secCustom)
+        el('div', { className: 'field' }, el('label', null, 'Nome (salvo em MAIÚSCULAS)'), nm),
+        el('div', { className: 'field' }, el('label', null, 'Setor da ARCE'), sec),
+        el('div', { className: 'field' }, el('label', null, 'Estilo / Empunhadura'), style),
+        el('div', { className: 'field' }, el('label', null, 'Raquete'), racket)
       ),
-      el('div', { className: 'grid-2' },
-        el('div', { className: 'field' }, el('label', null, 'Apelido'), nick),
-        el('div', { className: 'field' }, el('label', null, 'Estilo de jogo'), styleSel),
-        el('div', { className: 'field' }, el('label', null, 'Mão dominante'), handSel),
-        el('div', { className: 'field' }, el('label', null, 'Raquete / Equipamento'), racket)
-      ),
-      el('div', { className: 'field' }, el('label', null, 'Bio / Frase'), bio)
+      el('div', { className: 'field' }, el('label', null, 'Bio / Observações'), bio)
     ], async () => {
-      const nameVal = upper(nm.value);
-      if (!nameVal) return 'Digite o nome do jogador.';
-      const secVal = secSel.value === 'OUTRO' ? upper(secCustom.value || 'OUTRO') : secSel.value;
-      const id = existing ? existing.id : uid();
-      const payload = {
-        name: nameVal, sector: secVal, nick: nick.value.trim(),
-        style: styleSel.value, hand: handSel.value, racket: racket.value.trim(),
-        bio: bio.value.trim(), photo: photoData, at: existing?.at || Date.now()
-      };
-      if (!await writeDoc('players', id, payload)) return 'Erro ao salvar jogador.';
-      render();
-    }, existing ? 'Salvar Alterações' : 'Inscrever', true);
+      const n = upper(nm.value);
+      if (!n) return 'Digite o nome.';
+      if (!existing && state.players.some(p => upper(p.name) === n)) return 'Já existe jogador com esse nome.';
+      const rec = { id: existing ? existing.id : uid(), name: n, sector: sec.value, style: style.value.trim(), racket: racket.value.trim(), bio: bio.value.trim(), photo, at: existing?.at || Date.now() };
+      if (existing) {
+        state.players = state.players.map(p => p.id === rec.id ? rec : p);
+      } else {
+        state.players.push(rec);
+        ensureLigaFixtures();
+      }
+      markDirty(existing ? 'Perfil atualizado.' : 'Jogador inscrito!');
+    }, existing ? 'Salvar' : 'Inscrever', true);
   }
 
-  function openProfileModal(playerId) {
-    const p = getPlayer(playerId);
-    if (!p) return;
-    const all = computeStats(playedMatches());
-    const ranked = [...all].sort(byPts);
-    const rank = ranked.findIndex(x => x.id === p.id) + 1;
-    const st = all.find(x => x.id === p.id);
+  function openProfile(id) {
+    const p = getPlayer(id); if (!p) return;
+    const { all, deltas } = computeAll();
+    const ranked = [...all].sort(byNota);
+    const pos = ranked.findIndex(x => x.id === id) + 1;
+    const st = all.find(x => x.id === id);
+    const myGames = played().filter(m => m.a === id || m.b === id).reverse();
 
-    const games = playedMatches().filter(m => m.a === p.id || m.b === p.id);
-    const rivals = all.filter(o => o.id !== p.id).map(o => {
+    const rivals = all.filter(o => o.id !== id).map(o => {
       let v = 0, d = 0;
-      for (const m of games) if ((m.a === p.id && m.b === o.id) || (m.b === p.id && m.a === o.id)) matchWinner(m) === p.id ? v++ : d++;
+      for (const m of myGames) if ((m.a === id && m.b === o.id) || (m.b === id && m.a === o.id)) winner(m) === id ? v++ : d++;
       return { o, v, d };
     }).filter(r => r.v + r.d);
     const freg = [...rivals].sort((a, b) => (b.v - b.d) - (a.v - a.d))[0];
     const carr = [...rivals].sort((a, b) => (b.d - b.v) - (a.d - a.v))[0];
 
-    const body = [
-      el('div', { className: 'row', style: 'gap:16px; align-items:center; margin-bottom:14px;' },
+    openDialog('Perfil do Jogador', [
+      el('div', { className: 'row', style: 'gap:14px; margin-bottom:12px;' },
         avatarEl(p, true),
         el('div', { style: 'flex:1;' },
-          el('div', { className: 'font-sport uppercase-name', style: 'font-size:2rem; font-weight:800; line-height:1;' }, upper(p.name)),
-          p.nick ? el('div', { className: 'mut' }, `"${p.nick}"`) : null,
+          el('div', { className: 'uppercase', style: 'font-size:1.5rem; font-weight:900; line-height:1.1;' }, upper(p.name)),
           el('div', { className: 'row', style: 'margin-top:6px;' },
-            sectorPill(p.sector),
-            el('span', { className: 'pill pill-soft' }, `#${rank} no Geral`),
-            el('span', { className: 'pill pill-ora' }, `Nota ${st.nota}`)
-          )
+            sectorBadge(p.sector),
+            el('span', { className: 'pill pill-soft' }, `#${pos} Nota`),
+            el('span', { className: 'pill pill-ora' }, `Nota ${st.nota}${st.all < 3 ? '*' : ''}`)
+          ),
+          (p.style || p.racket) ? el('div', { className: 'mut', style: 'margin-top:4px;' }, [p.style, p.racket].filter(Boolean).join(' · ')) : null
         ),
-        isAdmin() ? btn('✏️ Editar Perfil', () => { $('dlg').close(); openPlayerForm(p); }, 'sm') : null
+        adminMode ? btn('✏️ Editar perfil', () => { $('dlg').close(); openPlayerForm(p); }, 'sm') : null
       ),
-      p.bio ? el('p', { style: 'font-style:italic; color:var(--mut); margin:0 0 12px;' }, `"${p.bio}"`) : null,
+      p.bio ? el('p', { style: 'font-style:italic; color:var(--mut); margin:0 0 10px;' }, `"${p.bio}"`) : null,
       el('div', { className: 'kpi-grid' },
-        el('div', { className: 'kpi' }, el('div', { className: 'kpi-label' }, 'Vitórias / Derrotas'), el('div', { className: 'kpi-val' }, `${st.v}V · ${st.d}D`), el('div', { className: 'mut' }, `${st.apr}% aproveitamento`)),
-        el('div', { className: 'kpi ora' }, el('div', { className: 'kpi-label' }, 'Títulos'), el('div', { className: 'kpi-val' }, String(st.titles)), el('div', { className: 'mut' }, st.podiums.map(x => `${x.place}º ${x.tName}`).join(', ') || 'Sem pódios ainda')),
-        el('div', { className: 'kpi gold' }, el('div', { className: 'kpi-label' }, 'Estilo / Mão'), el('div', { className: 'kpi-val', style: 'font-size:1.3rem;' }, p.style || '—'), el('div', { className: 'mut' }, `${p.hand || 'Destro'} · ${p.racket || 'Raquete não informada'}`))
+        el('div', { className: 'kpi' }, el('div', { className: 'kpi-label' }, 'V / D / %'), el('div', { className: 'kpi-val' }, `${st.v}V · ${st.d}D`), el('div', { className: 'mut' }, `${st.apr}% · Seq: ${streakTxt(st.seq)}`)),
+        el('div', { className: 'kpi gold' }, el('div', { className: 'kpi-label' }, 'Troféus'), el('div', { className: 'kpi-val' }, `🥇${st.titles} 🥈${st.vices} 🥉${st.thirds}`), el('div', { className: 'mut' }, `SP ${st.sp} / SC ${st.sc}`)),
+        el('div', { className: 'kpi ora' }, el('div', { className: 'kpi-label' }, 'Freguês / Carrasco'), el('div', { style: 'font-size:0.85rem; margin-top:4px;' },
+          el('div', null, 'Freguês: ', el('strong', null, freg && freg.v > freg.d ? `${freg.o.name} (${freg.v}×${freg.d})` : '—')),
+          el('div', null, 'Carrasco: ', el('strong', null, carr && carr.d > carr.v ? `${carr.o.name} (${carr.d}×${carr.v})` : '—'))
+        ))
       ),
-      el('div', { className: 'card' },
-        el('div', null, el('strong', null, 'Freguês: '), freg && freg.v > freg.d ? `${freg.o.name} (${freg.v}×${freg.d})` : '—', ' · ',
-          el('strong', null, 'Carrasco: '), carr && carr.d > carr.v ? `${carr.o.name} (${carr.d}×${carr.v})` : '—'),
-        el('h3', { style: 'margin:12px 0 6px;' }, 'Evolução da Nota'),
-        ratingChart(st.hist)
-      )
-    ];
-
-    openDialog('Perfil do Jogador', body, null, 'Fechar', true);
+      el('div', { className: 'card', style: 'background:var(--card-alt);' },
+        el('strong', null, 'Evolução da Nota'), ratingSvg(st.hist)
+      ),
+      myGames.length ? el('div', { className: 'card' },
+        el('strong', null, 'Últimas Partidas'),
+        ...myGames.slice(0, 6).map(m => {
+          const isA = m.a === id;
+          const d = deltas[m.id] ? (isA ? deltas[m.id].a : deltas[m.id].b) : 0;
+          const opp = isA ? m.b : m.a;
+          const w = setsWon(m);
+          return el('div', { className: 'match-row' },
+            el('div', null, winner(m) === id ? '✅ ' : '❌ ', `vs ${pName(opp)} `, el('span', { className: 'mut' }, `(${isA ? w[0] : w[1]}×${isA ? w[1] : w[0]})`)),
+            el('span', { className: d >= 0 ? 'delta-pos' : 'delta-neg' }, d >= 0 ? `+${d}` : String(d))
+          );
+        })
+      ) : null
+    ], null, 'Fechar', true);
   }
 
-  function openResultDialog(matchId, m) {
-    const old = parseSets(m);
-    const toWin = m.toWin || 2;
-    const target = m.target || 11;
+  function openResultDialog(m) {
+    if (!adminMode) return;
+    const toWin = m.toWin || 2, target = m.target || 11, old = parseSets(m);
     const rows = [];
     const grid = el('div', { className: 'sets-grid' }, el('span'), el('strong', null, pName(m.a)), el('strong', null, pName(m.b)));
     for (let i = 0; i < 2 * toWin - 1; i++) {
       const r = [0, 1].map(k => el('input', { type: 'number', min: 0, max: 99, inputMode: 'numeric', value: old[i] ? old[i][k] : '' }));
-      rows.push(r);
-      grid.append(el('span', { className: 'mut' }, 'Set ' + (i + 1)), ...r);
+      rows.push(r); grid.append(el('span', { className: 'mut' }, 'Set ' + (i + 1)), ...r);
     }
-    const dateIn = el('input', { type: 'date', value: m.date || iso(new Date()) });
+    const dt = el('input', { type: 'date', value: m.date || iso(new Date()) });
     const woSel = el('select', null,
-      el('option', { value: '' }, 'Partida normal (sem W.O.)'),
+      el('option', { value: '' }, 'Partida normal'),
       el('option', { value: m.a }, `W.O. — Vitória de ${pName(m.a)}`),
       el('option', { value: m.b }, `W.O. — Vitória de ${pName(m.b)}`)
     );
     woSel.value = m.wo || '';
 
-    openDialog('Lançar Resultado', [
-      el('p', { className: 'mut', style: 'margin-top:0;' }, `Melhor de ${2 * toWin - 1} · vence quem ganhar ${toWin} · set até ${target} pts (dif. 2). Peso na nota: ${getMatchWeight(m)}x`),
+    openDialog('Resultado da Partida', [
+      el('p', { className: 'mut', style: 'margin-top:0;' }, `Melhor de ${2 * toWin - 1} · set até ${target} pts (dif. 2) · Peso ${matchWeight(m)}×`),
       grid,
       el('div', { className: 'grid-2' },
-        el('div', { className: 'field' }, el('label', null, 'Data'), dateIn),
+        el('div', { className: 'field' }, el('label', null, 'Data'), dt),
         el('div', { className: 'field' }, el('label', null, 'W.O.'), woSel)
       )
     ], async () => {
-      const payload = { ...m, date: dateIn.value, ts: m.ts || Date.now() };
-      delete payload.id; delete payload.virtual;
-
-      if (woSel.value) {
-        payload.wo = woSel.value;
-        payload.sets = [];
-      } else {
-        payload.wo = null;
+      const next = { ...m, date: dt.value, ts: m.ts || Date.now() };
+      if (woSel.value) { next.wo = woSel.value; next.sets = []; }
+      else {
+        next.wo = null;
         const out = [], w = [0, 0];
         for (const [x, y] of rows) {
           if (x.value === '' && y.value === '') continue;
           const a = Number(x.value), b = Number(y.value), hi = Math.max(a, b), dif = Math.abs(a - b);
           if (x.value === '' || y.value === '' || !Number.isInteger(a) || !Number.isInteger(b) || a < 0 || b < 0 || hi < target || dif < 2 || (hi > target && dif !== 2)) {
-            return `Set inválido. Vai até ${target} com 2 pontos de diferença.`;
+            return `Set inválido. Vai até ${target} com 2 pts de diferença.`;
           }
-          if (w[0] === toWin || w[1] === toWin) return 'Há sets extras após o término da partida.';
-          w[a > b ? 0 : 1]++;
-          out.push(a + '-' + b);
+          if (w[0] === toWin || w[1] === toWin) return 'Há sets extras após o término.';
+          w[a > b ? 0 : 1]++; out.push(a + '-' + b);
         }
         if (Math.max(...w) !== toWin) return `Alguém precisa vencer ${toWin} set(s).`;
-        payload.sets = out;
+        next.sets = out;
       }
 
-      if (!await writeDoc('matches', matchId, payload)) return 'Não foi possível salvar.';
-      render();
+      const idx = state.matches.findIndex(x => x.id === next.id);
+      if (idx >= 0) state.matches[idx] = next; else state.matches.push(next);
+
+      if (next.stage === 'ko' || next.stage === 'sf' || next.stage === 'final') {
+        advanceBracketWinner(next);
+      }
+      markDirty('Placar salvo!');
     }, 'Salvar Placar');
   }
 
-  /* --------------------------------------------------------------------------
-   * GRÁFICO SVG DE EVOLUÇÃO DA NOTA
-   * -------------------------------------------------------------------------- */
-  function ratingChart(hist) {
-    const ns = 'http://www.w3.org/2000/svg';
-    const mk = (t, a, txt) => {
-      const e = document.createElementNS(ns, t);
-      for (const k in a) e.setAttribute(k, a[k]);
-      if (txt !== undefined) e.textContent = txt;
-      return e;
-    };
-    const svg = mk('svg', { viewBox: '0 0 600 185', class: 'chart' });
-    const x = i => 36 + i * 544 / Math.max(1, hist.length - 1);
-    const y = v => 160 - v * 1.4;
-    for (const v of [0, 50, 100]) {
-      svg.append(
-        mk('line', { x1: 36, x2: 580, y1: y(v), y2: y(v), stroke: 'var(--line)', 'stroke-dasharray': v === 50 ? '4 4' : '' }),
-        mk('text', { x: 28, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: 'var(--mut)' }, v)
-      );
+  function advanceBracketWinner(m) {
+    const t = state.tournaments.find(x => x.id === m.comp);
+    if (!t || !t.bracket || !t.bracket.rounds) return;
+    const rounds = t.bracket.rounds;
+    const winId = winner(m);
+    const loseId = winId ? (winId === m.a ? m.b : m.a) : null;
+    if (!winId) return;
+
+    for (let r = 0; r < rounds.length - 1; r++) {
+      const idx = rounds[r].indexOf(m.id);
+      if (idx >= 0) {
+        const nextMId = rounds[r + 1][Math.floor(idx / 2)];
+        const nm = state.matches.find(x => x.id === nextMId);
+        if (nm) { if (idx % 2 === 0) nm.a = winId; else nm.b = winId; }
+        // If semifinal and 3rd place match exists
+        if (r === rounds.length - 2 && t.bracket.thirdId && loseId) {
+          const tm = state.matches.find(x => x.id === t.bracket.thirdId);
+          if (tm) { if (idx % 2 === 0) tm.a = loseId; else tm.b = loseId; }
+        }
+      }
     }
-    svg.append(mk('polyline', { points: hist.map((h, i) => `${x(i)},${y(h.n)}`).join(' '), fill: 'none', stroke: 'var(--acc)', 'stroke-width': 3 }));
-    hist.forEach((h, i) => {
-      svg.append(mk('circle', { cx: x(i), cy: y(h.n), r: h.t ? 5 : 3.5, fill: h.t ? 'var(--gold)' : 'var(--ora)' }));
-    });
-    return svg;
-  }
-
-  /* --------------------------------------------------------------------------
-   * TELA 1: INÍCIO (= TABELA GERAL + KPIs + PRÓXIMOS JOGOS)
-   * -------------------------------------------------------------------------- */
-  function vHome() {
-    const ligStats = computeStats(playedMatches().filter(m => m.comp === 'liga'));
-    const topPts = [...ligStats].filter(p => p.j).sort(byPts)[0];
-    const topNota = [...computeStats(playedMatches())].filter(p => p.all).sort(byNota)[0];
-    const nextTourn = [...data.tournaments].filter(t => t.status !== 'Encerrado' && t.status !== 'Inativo').sort((a, b) => (a.startDate || '9').localeCompare(b.startDate || '9'))[0];
-
-    const kpiStrip = el('div', { className: 'kpi-grid' },
-      el('div', { className: 'kpi' }, el('div', { className: 'kpi-label' }, 'Líder da Liga'), el('div', { className: 'kpi-val' }, topPts ? upper(topPts.name) : '—'), el('div', { className: 'mut' }, topPts ? `${topPts.pts} pts em ${topPts.j} jogos` : 'Sem jogos ainda')),
-      el('div', { className: 'kpi ora' }, el('div', { className: 'kpi-label' }, 'Maior Nota'), el('div', { className: 'kpi-val' }, topNota ? `${topNota.nota} / 100` : '—'), el('div', { className: 'mut' }, topNota ? upper(topNota.name) : 'Sem jogos ainda')),
-      el('div', { className: 'kpi gold' }, el('div', { className: 'kpi-label' }, 'Próximo Evento'), el('div', { className: 'kpi-val', style: 'font-size:1.35rem;' }, nextTourn ? nextTourn.name : '—'), el('div', { className: 'mut' }, nextTourn ? `${brShort(nextTourn.startDate)} → ${brShort(nextTourn.endDate)}` : '')),
-      el('div', { className: 'kpi' }, el('div', { className: 'kpi-label' }, 'Jogos Realizados'), el('div', { className: 'kpi-val' }, String(playedMatches().length)), el('div', { className: 'mut' }, `${data.players.length} jogador(es) inscrito(s)`))
-    );
-
-    // Filters
-    const secFilter = el('select', { onchange: e => { filterSector = e.target.value; render(); } },
-      el('option', { value: 'TODOS' }, 'Todos os setores'),
-      ...SECTORS.map(s => el('option', { value: s }, s))
-    );
-    secFilter.value = filterSector;
-    const searchIn = el('input', { type: 'search', placeholder: 'Buscar jogador...', value: searchQ, oninput: e => { searchQ = e.target.value; render(); } });
-
-    let rows = [...ligStats].sort(order === 'pts' ? byPts : byNota);
-    if (filterSector !== 'TODOS') rows = rows.filter(p => upper(p.sector) === filterSector);
-    if (searchQ.trim()) rows = rows.filter(p => p.name.includes(upper(searchQ)));
-
-    const tableEl = el('div', { className: 'table-wrap' },
-      el('table', null,
-        el('thead', null, el('tr', null,
-          el('th', null, '#'), el('th', null, 'Jogador'), el('th', null, 'Setor'),
-          el('th', { title: 'Pontos (3 por vitória)' }, 'P'), el('th', null, 'J'), el('th', null, 'V'), el('th', null, 'D'),
-          el('th', { title: 'Sets Pró' }, 'SP'), el('th', { title: 'Sets Contra' }, 'SC'), el('th', { title: 'Saldo de Sets' }, 'SG'),
-          el('th', { title: 'Pontos Marcados' }, 'PM'), el('th', { title: 'Pontos Sofridos' }, 'PS'), el('th', { title: 'Saldo de Pontos' }, 'SPt'),
-          el('th', null, '%'), el('th', { title: 'Nota 0-100 ponderada' }, 'Nota'), el('th', null, 'Últimos')
-        )),
-        el('tbody', null, rows.map((p, i) => {
-          const trCls = i === 0 ? 'rank-1' : i === 1 ? 'rank-2' : i === 2 ? 'rank-3' : i === 3 ? 'rank-top' : '';
-          return el('tr', { className: trCls },
-            el('td', null, i + 1),
-            el('td', null, playerLink(p.id)),
-            el('td', null, sectorPill(p.sector)),
-            el('td', null, el('strong', null, p.pts)),
-            el('td', null, p.j), el('td', null, p.v), el('td', null, p.d),
-            el('td', null, p.sp), el('td', null, p.sc), el('td', null, p.sp - p.sc),
-            el('td', null, p.pm), el('td', null, p.ps), el('td', null, p.pm - p.ps),
-            el('td', null, p.apr + '%'),
-            el('td', null, el('span', { className: 'pill pill-ora' }, p.nota + (p.all < 3 ? '*' : ''))),
-            el('td', null, el('div', { style: 'display:flex; gap:3px; justify-content:center;' },
-              p.seq.slice(-5).map(r => el('span', { className: r === 'V' ? 'wd-v' : 'wd-d' }, r))
-            ))
-          );
-        }))
-      )
-    );
-
-    const pendingLiga = data.matches.filter(m => !m.sets && !m.wo && getPlayer(m.a) && getPlayer(m.b)).sort((a, b) => (a.date || '9').localeCompare(b.date || '9')).slice(0, 5);
-
-    return [
-      kpiStrip,
-      el('section', { className: 'card' },
-        el('div', { className: 'row', style: 'justify-content:space-between; margin-bottom:12px;' },
-          el('h2', { className: 'font-sport', style: 'font-size:1.55rem; margin:0;' }, 'Brasileirão PingPARCE 2027 — Tabela Geral'),
-          el('div', { className: 'row' },
-            btn('Ordenar por Pontos', () => { order = 'pts'; render(); }, order === 'pts' ? 'sm pri' : 'sm'),
-            btn('Ordenar por Nota', () => { order = 'nota'; render(); }, order === 'nota' ? 'sm pri' : 'sm'),
-            secFilter,
-            searchIn
-          )
-        ),
-        rows.length ? tableEl : el('p', { className: 'mut' }, 'Nenhum jogador encontrado. ' + (isAdmin() ? 'Inscreva jogadores na aba Jogadores ou carregue dados de exemplo em Admin & Backup.' : '')),
-        el('p', { className: 'mut', style: 'margin:10px 0 0; font-size:0.78rem;' }, 'P: 3 pts por vitória · Desempate: P → V → Saldo de Sets → Saldo de Pontos → Nome · * nota provisória (< 3 jogos).')
-      ),
-      el('section', { className: 'card' },
-        el('h2', { className: 'font-sport', style: 'font-size:1.3rem; margin:0 0 8px;' }, 'Próximos Jogos'),
-        pendingLiga.length ? pendingLiga.map(renderMatchRow) : el('p', { className: 'mut' }, 'Nenhum jogo pendente na agenda.')
-      )
-    ];
-  }
-
-  /* --------------------------------------------------------------------------
-   * TELA 2: CALENDÁRIO ANUAL (GANTT 12 MESES)
-   * -------------------------------------------------------------------------- */
-  function vCalendar() {
-    const months = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-    const dayPct = dStr => {
-      if (!dStr) return 0;
-      const d = new Date(dStr + 'T12:00');
-      const start = new Date(calYear, 0, 1);
-      const days = Math.max(0, Math.min(365, (d - start) / 86400000));
-      return (days / 365) * 100;
-    };
-
-    const ganttRows = [
-      el('div', { style: 'font-size:0.8rem; font-weight:700;' }, 'Brasileirão PingPARCE'),
-      el('div', { className: 'gantt-track' },
-        el('div', { className: 'gantt-bar', style: 'left:1%; width:90%; background:var(--acc);' }, 'Liga (Jan → Nov) · Peso 1.0x')
-      )
-    ];
-
-    const list = [...data.tournaments].sort((a, b) => (a.startDate || '9').localeCompare(b.startDate || '9'));
-    for (const t of list) {
-      const left = dayPct(t.startDate);
-      const right = dayPct(t.endDate || t.startDate);
-      const width = Math.max(6, right - left);
-      const color = t.isMajor ? '#d4a017' : (SECTOR_COLORS[t.sector] || '#08684a');
-      ganttRows.push(
-        el('div', { style: 'font-size:0.8rem; font-weight:700;' }, t.name),
-        el('div', { className: 'gantt-track' },
-          el('div', { className: 'gantt-bar', style: `left:${left}%; width:${width}%; background:${color};`, onclick: () => { tab = 'camp'; openTId = t.id; render(); } },
-            `${brShort(t.startDate)}–${brShort(t.endDate)} (${t.weight}x)`)
-        )
-      );
+    if (m.id === t.bracket.finalId && t.status !== 'Finalizado') {
+      t.status = 'Finalizado';
+      toast(`🏆 ${pName(winId)} campeão! Status marcado como Finalizado.`);
     }
-
-    return [
-      el('section', { className: 'card' },
-        el('div', { className: 'row', style: 'justify-content:space-between; margin-bottom:12px;' },
-          el('h2', { className: 'font-sport', style: 'font-size:1.55rem; margin:0;' }, `Calendário Geral ${calYear}`),
-          el('select', { onchange: e => { calYear = +e.target.value; render(); } },
-            [2026, 2027, 2028].map(y => el('option', { value: y, selected: y === calYear }, y))
-          )
-        ),
-        el('div', { className: 'gantt' },
-          el('div', { className: 'gantt-grid' },
-            el('div', { className: 'gantt-head', style: 'text-align:left;' }, 'Evento'),
-            ...months.map(m => el('div', { className: 'gantt-head' }, m)),
-            ...ganttRows
-          )
-        )
-      ),
-      el('div', { className: 'grid-2' },
-        ...list.map(t => {
-          const pod = getTournamentPodium(t);
-          return el('section', { className: t.isMajor ? 'card card-gold' : 'card', style: 'margin:0;' },
-            el('div', { className: 'row', style: 'justify-content:space-between;' },
-              el('h3', { className: 'font-sport', style: 'font-size:1.35rem; margin:0;' }, t.name),
-              t.isMajor ? el('span', { className: 'pill pill-gold' }, '⭐ MAIS IMPORTANTE') : sectorPill(t.sector)
-            ),
-            el('div', { className: 'row', style: 'margin:8px 0;' },
-              el('span', { className: 'pill pill-mut' }, `${brShort(t.startDate)} → ${brShort(t.endDate)}`),
-              el('span', { className: 'pill pill-ora' }, `Peso ${t.weight}x`),
-              el('span', { className: 'pill pill-soft' }, t.status)
-            ),
-            pod.champion ? el('div', { style: 'margin:8px 0; font-size:0.9rem;' }, '🏆 Campeão: ', playerLink(pod.champion)) : null,
-            btn('Abrir / Editar Campeonato', () => { tab = 'camp'; openTId = t.id; render(); }, 'sm pri')
-          );
-        })
-      )
-    ];
   }
 
-  /* --------------------------------------------------------------------------
-   * TELA 3: EDITOR DINÂMICO DE CAMPEONATOS (CONFIG, GRUPOS, MATA-MATA)
-   * -------------------------------------------------------------------------- */
-  function vCups() {
-    const t = data.tournaments.find(x => x.id === openTId);
-    if (t) return vTournamentEditor(t);
-
-    return [
-      el('section', { className: 'card' },
-        el('div', { className: 'row', style: 'justify-content:space-between;' },
-          el('h2', { className: 'font-sport', style: 'font-size:1.55rem; margin:0;' }, 'Campeonatos ARCE'),
-          isAdmin() ? btn('+ Novo Campeonato', openNewTournamentModal, 'pri') : null
-        ),
-        el('p', { className: 'mut', style: 'margin:4px 0 0;' }, 'Clique em qualquer campeonato para gerenciar participantes, Cabeça de Chave do Setor, fase de grupos e chaveamento de mata-mata.')
+  function openConfigModal() {
+    if (!adminMode) return;
+    const l = state.config.liga, w = state.config.weights;
+    const tw = el('input', { type: 'number', min: 1, max: 4, value: l.toWin });
+    const tg = el('select', null, el('option', { value: 11, selected: l.target === 11 }, '11 pontos'), el('option', { value: 21, selected: l.target === 21 }, '21 pontos'));
+    const tu = el('select', null, el('option', { value: 1, selected: l.turns === 1 }, 'Só turno'), el('option', { value: 2, selected: l.turns === 2 }, 'Turno e returno'));
+    const pd = el('input', { type: 'number', min: 1, max: 10, value: l.perDay });
+    const wAm = el('input', { type: 'number', step: '0.1', value: w.amistoso });
+    const wLi = el('input', { type: 'number', step: '0.1', value: w.liga });
+    const wSe = el('input', { type: 'number', step: '0.1', value: w.setor });
+    const wWw = el('input', { type: 'number', step: '0.1', value: w.wwt });
+    openDialog('Regras da Liga & Pesos da Nota', [
+      el('div', { className: 'grid-2' },
+        el('div', { className: 'field' }, el('label', null, 'Sets para vencer (liga)'), tw),
+        el('div', { className: 'field' }, el('label', null, 'Pontos por set'), tg),
+        el('div', { className: 'field' }, el('label', null, 'Turnos'), tu),
+        el('div', { className: 'field' }, el('label', null, 'Jogos/dia útil'), pd)
       ),
+      el('h3', { style: 'margin:10px 0 6px; font-size:0.95rem;' }, 'Multiplicadores de Peso na Nota'),
       el('div', { className: 'grid-2' },
-        ...data.tournaments.map(t => {
-          const pod = getTournamentPodium(t);
-          return el('section', { className: t.isMajor ? 'card card-gold' : 'card', style: 'margin:0;' },
-            el('div', { className: 'row', style: 'justify-content:space-between;' },
-              el('h3', { className: 'font-sport', style: 'font-size:1.4rem; margin:0;' }, t.name),
-              t.isMajor ? el('span', { className: 'pill pill-gold' }, 'MAIS IMPORTANTE') : sectorPill(t.sector)
-            ),
-            el('div', { className: 'row', style: 'margin:8px 0;' },
-              el('span', { className: 'pill pill-ora' }, `Peso ${t.weight}x`),
-              el('span', { className: 'pill pill-mut' }, `${brShort(t.startDate)} → ${brShort(t.endDate)}`),
-              el('span', { className: 'pill pill-soft' }, `${(t.players || []).length} inscritos`)
-            ),
-            t.seedId ? el('div', { className: 'mut', style: 'margin-bottom:6px;' }, `★ Cabeça de Chave: ${pName(t.seedId)}`) : null,
-            pod.champion ? el('div', { style: 'margin-bottom:8px;' }, '🏆 ', playerLink(pod.champion)) : null,
-            btn('Gerenciar', () => { openTId = t.id; tSubTab = 'cfg'; render(); }, 'pri sm')
-          );
-        })
-      )
-    ];
-  }
-
-  function openNewTournamentModal() {
-    const nm = el('input', { placeholder: 'Ex: Torneio Interno ARCE' });
-    const sec = el('select', null, ...['GERAL', ...SECTORS].map(s => el('option', { value: s }, s)));
-    const st = el('input', { type: 'date', value: '2027-04-01' });
-    const en = el('input', { type: 'date', value: '2027-04-15' });
-    const wt = el('input', { type: 'number', step: '0.1', value: '1.5' });
-    openDialog('Novo Campeonato', [
-      el('div', { className: 'field' }, el('label', null, 'Nome'), nm),
-      el('div', { className: 'grid-2' },
-        el('div', { className: 'field' }, el('label', null, 'Setor anfitrião'), sec),
-        el('div', { className: 'field' }, el('label', null, 'Peso na Nota'), wt)
-      ),
-      el('div', { className: 'grid-2' },
-        el('div', { className: 'field' }, el('label', null, 'Início'), st),
-        el('div', { className: 'field' }, el('label', null, 'Fim'), en)
+        el('div', { className: 'field' }, el('label', null, 'Amistoso'), wAm),
+        el('div', { className: 'field' }, el('label', null, 'Liga'), wLi),
+        el('div', { className: 'field' }, el('label', null, 'Torneios de Setor'), wSe),
+        el('div', { className: 'field' }, el('label', null, 'WWT ARCE (Major)'), wWw)
       )
     ], async () => {
-      if (!nm.value.trim()) return 'Digite um nome.';
-      const id = 't-' + uid();
-      await writeDoc('tournaments', id, {
-        name: nm.value.trim(), sector: sec.value, isMajor: false, startDate: st.value, endDate: en.value,
-        status: 'Planejado', weight: parseFloat(wt.value) || 1.5, hasGroups: true, groupCount: 2,
-        qualifyPerGroup: 2, seedId: '', seedDirectKO: true, toWin: 2, koToWin: 2, finalToWin: 3, target: 11,
-        players: [], groups: {}, bracket: {}, thirdPlace: false
-      });
-      openTId = id; render();
-    }, 'Criar');
+      state.config.liga = { toWin: +tw.value || 2, target: +tg.value || 11, turns: +tu.value || 1, perDay: +pd.value || 3 };
+      state.config.weights = { ...w, amistoso: +wAm.value || 0.7, liga: +wLi.value || 1.0, setor: +wSe.value || 1.5, wwt: +wWw.value || 2.5 };
+      markDirty('Regras atualizadas.');
+    });
   }
 
-  function vTournamentEditor(t) {
-    const saveT = patch => {
-      const updated = { ...t, ...patch };
-      const { id, ...rest } = updated;
-      return writeDoc('tournaments', id, rest);
-    };
-
-    const head = el('div', { className: 'row', style: 'justify-content:space-between; margin-bottom:10px;' },
-      el('div', { className: 'row' },
-        btn('← Voltar', () => { openTId = ''; render(); }, 'sm'),
-        el('h2', { className: 'font-sport', style: 'font-size:1.65rem; margin:0;' }, t.name),
-        t.isMajor ? el('span', { className: 'pill pill-gold' }, '⭐ WWT ARCE') : sectorPill(t.sector)
-      ),
-      el('span', { className: 'pill pill-ora' }, `Peso ${t.weight}x`)
-    );
-
-    const subNav = el('div', { className: 'sub-nav' },
-      btn('Configuração & Participantes', () => { tSubTab = 'cfg'; render(); }, tSubTab === 'cfg' ? 'sm pri' : 'sm'),
-      t.hasGroups ? btn('Fase de Grupos', () => { tSubTab = 'grupos'; render(); }, tSubTab === 'grupos' ? 'sm pri' : 'sm') : null,
-      btn('Mata-Mata', () => { tSubTab = 'ko'; render(); }, tSubTab === 'ko' ? 'sm pri' : 'sm')
-    );
-
-    let content = null;
-    if (tSubTab === 'cfg') {
-      const nmIn = el('input', { value: t.name, disabled: !isAdmin() });
-      const stIn = el('input', { type: 'date', value: t.startDate || '', disabled: !isAdmin() });
-      const enIn = el('input', { type: 'date', value: t.endDate || '', disabled: !isAdmin() });
-      const statusSel = el('select', { disabled: !isAdmin() }, ...['Planejado', 'Em andamento', 'Encerrado', 'Inativo'].map(s => el('option', { value: s, selected: s === t.status }, s)));
-      const wtIn = el('input', { type: 'number', step: '0.1', value: t.weight, disabled: !isAdmin() });
-      const hasGrpChk = el('input', { type: 'checkbox', checked: !!t.hasGroups, disabled: !isAdmin(), style: 'width:20px; height:20px; min-height:0;' });
-      const seedSel = el('select', { disabled: !isAdmin() },
-        el('option', { value: '' }, 'Nenhum selecionado'),
-        ...data.players.map(p => el('option', { value: p.id, selected: p.id === t.seedId }, `${upper(p.name)} (${p.sector})`))
-      );
-      const seedDirectChk = el('input', { type: 'checkbox', checked: !!t.seedDirectKO, disabled: !isAdmin(), style: 'width:20px; height:20px; min-height:0;' });
-
-      const selSet = new Set(t.players || []);
-      const pChecks = el('div', { className: 'grid-2', style: 'max-height:240px; overflow-y:auto; padding:8px; border:1px solid var(--line); border-radius:10px;' },
-        ...data.players.map(p => {
-          const cb = el('input', { type: 'checkbox', checked: selSet.has(p.id), disabled: !isAdmin(), style: 'width:18px; height:18px; min-height:0;', onchange: () => {
-            cb.checked ? selSet.add(p.id) : selSet.delete(p.id);
-          }});
-          return el('label', { style: 'display:flex; align-items:center; gap:8px; margin:0; cursor:pointer;' }, cb, el('span', { className: 'uppercase-name', style: 'font-size:0.85rem; font-weight:600;' }, p.name), sectorPill(p.sector));
-        })
-      );
-
-      content = el('section', { className: 'card' },
-        el('div', { className: 'grid-2' },
-          el('div', { className: 'field' }, el('label', null, 'Nome'), nmIn),
-          el('div', { className: 'field' }, el('label', null, 'Status'), statusSel),
-          el('div', { className: 'field' }, el('label', null, 'Data de início'), stIn),
-          el('div', { className: 'field' }, el('label', null, 'Data de término'), enIn),
-          el('div', { className: 'field' }, el('label', null, 'Peso na Nota (Elo)'), wtIn)
-        ),
-        el('div', { className: 'card', style: 'background:var(--card-alt); margin:10px 0;' },
-          el('strong', null, `★ Cabeça de Chave do Setor (${t.sector})`),
-          el('div', { className: 'row', style: 'margin-top:8px;' },
-            seedSel,
-            isAdmin() ? btn('Auto-sugerir maior Nota do setor', () => {
-              const allSt = computeStats(playedMatches()).filter(p => upper(p.sector) === upper(t.sector)).sort(byNota);
-              if (allSt[0]) seedSel.value = allSt[0].id;
-              else showErr(`Nenhum jogador cadastrado no setor ${t.sector}.`);
-            }, 'sm') : null
-          ),
-          el('label', { style: 'display:flex; align-items:center; gap:8px; margin-top:8px;' }, seedDirectChk, 'Entrar direto no Mata-Mata (pula fase de grupos)')
-        ),
-        el('label', { style: 'display:flex; align-items:center; gap:8px; margin-bottom:10px;' }, hasGrpChk, el('strong', null, 'Ativar Fase de Grupos?')),
-        el('h3', { style: 'margin:10px 0 6px;' }, `Participantes (${selSet.size})`),
-        pChecks,
-        isAdmin() ? el('div', { className: 'row', style: 'margin-top:12px;' },
-          btn('Salvar Configuração', () => saveT({
-            name: nmIn.value.trim() || t.name, startDate: stIn.value, endDate: enIn.value,
-            status: statusSel.value, weight: parseFloat(wtIn.value) || 1.5, hasGroups: hasGrpChk.checked,
-            seedId: seedSel.value, seedDirectKO: seedDirectChk.checked, players: Array.from(selSet)
-          }), 'pri')
-        ) : null
-      );
-    } else if (tSubTab === 'grupos') {
-      const grpKeys = Object.keys(t.groups || {});
-      content = el('section', { className: 'card' },
-        isAdmin() ? el('div', { className: 'row', style: 'margin-bottom:12px;' },
-          btn('🎲 Sortear 2 Grupos', () => drawGroups(t, 2), 'pri sm'),
-          btn('🎲 Sortear 4 Grupos', () => drawGroups(t, 4), 'sm'),
-          btn('⚡ Gerar Mata-Mata com Classificados', () => generateKOFromGroups(t), 'gold sm')
-        ) : null,
-        grpKeys.length ? grpKeys.map(gk => {
-          const ids = t.groups[gk] || [];
-          const grpMatches = data.matches.filter(m => m.comp === t.id && m.stage === 'group' && m.group === gk);
-          const grpStand = computeStats(grpMatches).filter(p => ids.includes(p.id)).sort(byPts);
-          return el('div', { className: 'card', style: 'background:var(--card-alt);' },
-            el('h3', { className: 'font-sport', style: 'margin-top:0; font-size:1.3rem;' }, `Grupo ${gk}`),
-            el('div', { className: 'table-wrap' },
-              el('table', null,
-                el('thead', null, el('tr', null, el('th', null, '#'), el('th', null, 'Jogador'), el('th', null, 'P'), el('th', null, 'J'), el('th', null, 'V'), el('th', null, 'SG'))),
-                el('tbody', null, grpStand.map((p, i) => el('tr', { className: i < (t.qualifyPerGroup || 2) ? 'qualify' : '' },
-                  el('td', null, i + 1), el('td', null, playerLink(p.id)), el('td', null, p.pts), el('td', null, p.j), el('td', null, p.v), el('td', null, p.sp - p.sc)
-                )))
-              )
-            ),
-            el('div', { style: 'margin-top:8px;' }, grpMatches.map(renderMatchRow))
-          );
-        }) : el('p', { className: 'mut' }, 'Nenhum grupo sorteado ainda.')
-      );
-    } else if (tSubTab === 'ko') {
-      const brk = t.bracket || {};
-      const pod = getTournamentPodium(t);
-      const rounds = brk.rounds || [];
-
-      content = el('section', { className: 'card' },
-        pod.champion ? el('div', { className: 'card card-gold', style: 'text-align:center;' },
-          el('div', { className: 'font-sport', style: 'font-size:2rem; font-weight:800;' }, `🏆 CAMPEÃO: ${pName(pod.champion)}`),
-          pod.runnerUp ? el('div', { className: 'mut' }, `🥈 Vice: ${pName(pod.runnerUp)}` + (pod.third ? ` · 🥉 3º: ${pName(pod.third)}` : '')) : null
-        ) : null,
-        isAdmin() ? el('div', { className: 'row', style: 'margin-bottom:12px;' },
-          btn('Gerar Chave (4 jog)', () => generateKOBracket(t, 4), 'sm'),
-          btn('Gerar Chave (8 jog)', () => generateKOBracket(t, 8), 'pri sm'),
-          btn('Gerar Chave (16 jog)', () => generateKOBracket(t, 16), 'sm')
-        ) : null,
-        rounds.length ? el('div', { className: 'bracket-scroll' },
-          el('div', { className: 'bracket' }, rounds.map((rIds, rIdx) => {
-            const label = rIds.length === 1 ? 'Final' : rIds.length === 2 ? 'Semifinal' : rIds.length === 4 ? 'Quartas' : 'Oitavas';
-            return el('div', { className: 'b-round' },
-              el('div', { className: 'b-round-title' }, label),
-              ...rIds.map(mId => {
-                const m = data.matches.find(x => x.id === mId);
-                if (!m) return el('div', { className: 'b-game mut' }, 'Aguardando');
-                const w = setsWon(m), winId = matchWinner(m);
-                return el('div', { className: 'b-game' },
-                  [m.a, m.b].map((pid, k) => el('div', { className: `b-slot ${winId && winId === pid ? 'winner' : ''}` },
-                    el('span', { style: 'font-size:0.82rem;' }, pid === t.seedId ? '★ ' : '', pName(pid)),
-                    el('span', { className: 'b-score' }, (m.sets && m.sets.length) || m.wo ? w[k] : '-')
-                  )),
-                  isAdmin() && m.a && m.b ? btn((m.sets && m.sets.length) || m.wo ? 'Corrigir' : 'Lançar Placar', () => openResultDialog(m.id, m), 'sm pri') : null
-                );
-              })
-            );
-          }))
-        ) : el('p', { className: 'mut' }, 'Nenhum mata-mata gerado ainda.')
-      );
-    }
-
-    return [head, subNav, content];
-  }
-
-  async function drawGroups(t, count) {
-    const pool = [...(t.players || [])].filter(id => !(t.seedDirectKO && id === t.seedId));
-    if (pool.length < count * 2) { showErr('Adicione mais participantes na configuração.'); return; }
-    const groups = {};
-    const letters = ['A', 'B', 'C', 'D'].slice(0, count);
-    letters.forEach(l => groups[l] = []);
-    const ranked = computeStats(playedMatches()).filter(p => pool.includes(p.id)).sort(byNota);
-    ranked.forEach((p, idx) => { groups[letters[idx % count]].push(p.id); });
-
-    for (const l of letters) {
-      const ids = groups[l];
-      for (let i = 0; i < ids.length; i++) {
-        for (let j = i + 1; j < ids.length; j++) {
-          const id = `${t.id}-g${l}-${ids[i]}-${ids[j]}`;
-          if (!data.matches.some(m => m.id === id)) {
-            await writeDoc('matches', id, { a: ids[i], b: ids[j], comp: t.id, stage: 'group', group: l, toWin: t.toWin || 2, target: t.target || 11, date: t.startDate || '', sets: null, ts: 0 });
+  function ensureLigaFixtures() {
+    const c = state.config.liga;
+    const ids = [...state.players].sort((a, b) => (a.at || 0) - (b.at || 0)).map(p => p.id);
+    const have = new Set(state.matches.map(m => m.id));
+    for (let turn = 1; turn <= c.turns; turn++) {
+      for (let j = 1; j < ids.length; j++) {
+        for (let i = 0; i < j; i++) {
+          const [x, y] = [ids[i], ids[j]].sort();
+          const id = `L27-${x}-${y}-${turn}`;
+          if (!have.has(id)) {
+            state.matches.push({ id, a: turn === 2 ? y : x, b: turn === 2 ? x : y, comp: 'liga', turn, toWin: c.toWin, target: c.target, date: '', sets: null, ts: 0 });
           }
         }
       }
     }
-    const { id, ...rest } = { ...t, groups };
-    await writeDoc('tournaments', id, rest);
   }
 
-  async function generateKOFromGroups(t) {
-    const qualifiers = [];
-    if (t.seedDirectKO && t.seedId) qualifiers.push(t.seedId);
-    for (const gk of Object.keys(t.groups || {})) {
-      const ids = t.groups[gk];
-      const gm = data.matches.filter(m => m.comp === t.id && m.stage === 'group' && m.group === gk);
-      const st = computeStats(gm).filter(p => ids.includes(p.id)).sort(byPts);
-      qualifiers.push(...st.slice(0, t.qualifyPerGroup || 2).map(p => p.id));
+  /* ------------------------------------------------------------------------
+   * TELAS: INÍCIO (TABELA), JOGOS, CALENDÁRIO, CAMPEONATOS, STATS, JOGADORES
+   * ------------------------------------------------------------------------ */
+  function vHome() {
+    const { all, liga } = computeAll();
+    const source = order === 'pts' ? liga : all;
+    let list = [...source].sort(order === 'pts' ? byPts : byNota);
+    if (filterSector !== 'TODOS') list = list.filter(p => upper(p.sector) === filterSector);
+
+    const topPts = [...liga].filter(p => p.j).sort(byPts)[0];
+    const topNota = [...all].filter(p => p.all).sort(byNota)[0];
+    const nextEv = OFFICIAL_CAL.find(c => c.startDate >= iso(new Date())) || OFFICIAL_CAL[0];
+
+    const kpis = el('div', { className: 'kpi-grid' },
+      el('div', { className: 'kpi' }, el('div', { className: 'kpi-label' }, 'Líder da Liga'), el('div', { className: 'kpi-val' }, topPts ? topPts.name : '—'), el('div', { className: 'mut' }, topPts ? `${topPts.pts} pts · ${topPts.j} jogos` : 'Sem jogos')),
+      el('div', { className: 'kpi ora' }, el('div', { className: 'kpi-label' }, 'Maior Nota'), el('div', { className: 'kpi-val' }, topNota ? `${topNota.nota}/100` : '—'), el('div', { className: 'mut' }, topNota ? topNota.name : 'Sem jogos')),
+      el('div', { className: 'kpi gold' }, el('div', { className: 'kpi-label' }, 'Próximo Evento'), el('div', { className: 'kpi-val', style: 'font-size:1.2rem;' }, nextEv.name), el('div', { className: 'mut' }, `${brShort(nextEv.startDate)} → ${brShort(nextEv.endDate)}`))
+    );
+
+    if (!state.players.length) {
+      return [el('section', { className: 'card', style: 'text-align:center; padding:28px 16px;' },
+        el('h2', { style: 'margin:0 0 8px;' }, 'Bem-vindo ao PingPARCE!'),
+        el('p', { className: 'mut' }, 'Nenhum jogador cadastrado ainda no dados.json.'),
+        adminMode ? el('div', { className: 'row', style: 'justify-content:center; margin-top:12px;' },
+          btn('+ Inscrever o primeiro jogador', () => openPlayerForm(), 'pri'),
+          btn('✨ Carregar demonstração', loadDemo, 'gold')
+        ) : el('p', { className: 'mut' }, 'Aguardando o administrador cadastrar os jogadores.')
+      )];
     }
-    const unique = [...new Set(qualifiers)];
-    const size = unique.length <= 4 ? 4 : unique.length <= 8 ? 8 : 16;
-    await generateKOBracket(t, size, unique);
+
+    return [
+      kpis,
+      el('section', { className: 'card' },
+        el('div', { className: 'row', style: 'justify-content:space-between; margin-bottom:10px;' },
+          el('h2', { style: 'margin:0; font-size:1.15rem; font-weight:900;' }, 'Tabela Geral — Brasileirão PingPARCE'),
+          el('div', { className: 'row' },
+            btn('Pontos', () => { order = 'pts'; render(); }, order === 'pts' ? 'sm pri' : 'sm'),
+            btn('Nota', () => { order = 'nota'; render(); }, order === 'nota' ? 'sm pri' : 'sm'),
+            el('select', { className: 'sm', onchange: e => { filterSector = e.target.value; render(); } },
+              el('option', { value: 'TODOS', selected: filterSector === 'TODOS' }, 'Todos setores'),
+              ...SECTORS.map(s => el('option', { value: s, selected: filterSector === s }, s))
+            )
+          )
+        ),
+        el('div', { className: 'table-wrap' },
+          el('table', null,
+            el('thead', null, el('tr', null,
+              el('th', null, '#'), el('th', null, 'Jogador'), el('th', null, 'Setor'),
+              el('th', null, 'P'), el('th', null, 'J'), el('th', null, 'V'), el('th', null, 'D'),
+              el('th', null, 'SP/SC'), el('th', null, 'Saldo'), el('th', null, '%'), el('th', null, 'Nota'), el('th', null, 'Últimos')
+            )),
+            el('tbody', null, list.map((p, i) => el('tr', { className: i === 0 ? 'rank1' : i < 4 ? 'top4' : '' },
+              el('td', null, i + 1),
+              el('td', null, playerBtn(p.id)),
+              el('td', null, sectorBadge(p.sector)),
+              el('td', null, el('strong', null, p.pts)),
+              el('td', null, p.j), el('td', null, p.v), el('td', null, p.d),
+              el('td', null, `${p.sp}/${p.sc}`),
+              el('td', null, p.pm - p.ps),
+              el('td', null, p.apr + '%'),
+              el('td', null, el('span', { className: 'pill pill-ora' }, p.nota + (p.all < 3 ? '*' : ''))),
+              el('td', null, el('div', { style: 'display:flex; gap:3px; justify-content:center;' }, p.seq.slice(-5).map(r => el('span', { className: `wd ${r === 'V' ? 'wd-v' : 'wd-d'}` }, r))))
+            )))
+          )
+        )
+      )
+    ];
   }
 
-  async function generateKOBracket(t, size, customOrder) {
-    const pool = customOrder || [...(t.players || [])];
-    const ranked = pool.map(id => id).slice(0, size);
-    while (ranked.length < size) ranked.push(null);
-
-    const rounds = [];
-    let curCount = size / 2;
-    let rIdx = 0;
-    let finalId = '';
-
-    while (curCount >= 1) {
-      const rIds = [];
-      for (let i = 0; i < curCount; i++) {
-        const mId = `${t.id}-ko-r${rIdx}-${i}`;
-        const a = rIdx === 0 ? ranked[i * 2] : null;
-        const b = rIdx === 0 ? ranked[i * 2 + 1] : null;
-        const isFinal = curCount === 1;
-        if (isFinal) finalId = mId;
-        await writeDoc('matches', mId, {
-          a, b, comp: t.id, stage: isFinal ? 'final' : 'ko',
-          toWin: isFinal ? (t.finalToWin || 3) : (t.koToWin || 2),
-          target: t.target || 11, date: t.endDate || '', sets: null, ts: 0
-        });
-        rIds.push(mId);
-      }
-      rounds.push(rIds);
-      curCount /= 2;
-      rIdx++;
-    }
-    const { id, ...rest } = { ...t, bracket: { size, rounds, finalId } };
-    await writeDoc('tournaments', id, rest);
-    tSubTab = 'ko'; render();
+  function loadDemo() {
+    const demoP = [
+      { id: 'd1', name: 'CARLOS MENDES', sector: 'CEE', style: 'Ofensivo', at: 1 },
+      { id: 'd2', name: 'ANA SOUZA', sector: 'CSB', style: 'All-around', at: 2 },
+      { id: 'd3', name: 'RAFAEL LIMA', sector: 'PRJ', style: 'Clássico', at: 3 },
+      { id: 'd4', name: 'MARIANA COSTA', sector: 'OUVIDORIA', style: 'Defensivo', at: 4 },
+      { id: 'd5', name: 'BRUNO ALVES', sector: 'GAF', style: 'Caneta', at: 5 }
+    ];
+    state.players = demoP;
+    ensureLigaFixtures();
+    const m0 = state.matches[0], m1 = state.matches[1];
+    if (m0) { m0.sets = ['11-7', '11-8']; m0.date = '2027-01-12'; m0.ts = Date.now() - 50000; }
+    if (m1) { m1.sets = ['9-11', '11-6', '11-8']; m1.date = '2027-01-14'; m1.ts = Date.now() - 20000; }
+    markDirty('Dados de demonstração carregados!');
   }
 
-  /* --------------------------------------------------------------------------
-   * TELA 4: JOGOS (FILTROS, AMISTOSOS, AGENDA)
-   * -------------------------------------------------------------------------- */
-  function renderMatchRow(m) {
-    const w = setsWon(m), winId = matchWinner(m);
+  function matchRow(m, deltas) {
     const done = (m.sets && m.sets.length) || m.wo;
-    const compObj = data.tournaments.find(t => t.id === m.comp);
-    const compLabel = m.comp === 'liga' ? 'Liga' : m.comp === 'amistoso' ? 'Amistoso' : (compObj?.name || 'Torneio');
+    const w = setsWon(m), winId = winner(m);
+    const compName = m.comp === 'liga' ? 'Liga' : m.comp === 'amistoso' ? 'Amistoso' : ((state.tournaments.find(t => t.id === m.comp) || {}).name || 'Torneio');
+    const d = deltas && deltas[m.id];
 
     return el('div', { className: 'match-row' },
       el('div', { style: 'flex:1; min-width:220px;' },
         el('div', { className: 'row', style: 'gap:6px;' },
-          el('span', { className: winId === m.a ? 'win-name' : '' }, pName(m.a)),
-          el('strong', { className: 'font-sport', style: 'font-size:1.15rem;' }, done ? (m.wo ? 'W.O.' : `${w[0]} × ${w[1]}`) : '×'),
-          el('span', { className: winId === m.b ? 'win-name' : '' }, pName(m.b))
+          el('span', { className: winId === m.a ? 'win-txt' : '' }, pName(m.a)),
+          el('strong', { className: 'tabnum' }, done ? (m.wo ? 'W.O.' : `${w[0]} × ${w[1]}`) : '×'),
+          el('span', { className: winId === m.b ? 'win-txt' : '' }, pName(m.b))
         ),
-        el('div', { className: 'row', style: 'margin-top:4px;' },
-          el('span', { className: 'pill pill-mut' }, compLabel),
-          el('span', { className: 'pill pill-ora' }, `${getMatchWeight(m)}x`),
-          el('span', { className: 'mut', style: 'font-size:0.78rem;' }, `${br(m.date)}` + (m.sets && m.sets.length ? ` · ${m.sets.join(', ')}` : ''))
+        el('div', { className: 'row', style: 'margin-top:3px;' },
+          el('span', { className: 'pill pill-mut' }, compName),
+          el('span', { className: 'pill pill-ora' }, `${matchWeight(m)}×`),
+          el('span', { className: 'mut', style: 'font-size:0.78rem;' }, br(m.date) + (m.sets && m.sets.length ? ` · ${m.sets.join(', ')}` : '')),
+          d ? el('span', { className: 'mut', style: 'font-size:0.76rem;' }, `Δ ${d.a >= 0 ? '+' + d.a : d.a} / ${d.b >= 0 ? '+' + d.b : d.b}`) : null
         )
       ),
-      isAdmin() ? el('div', { className: 'row' },
-        btn(done ? 'Corrigir' : 'Lançar', () => openResultDialog(m.id, m), done ? 'sm' : 'sm pri')
+      adminMode ? el('div', { className: 'row' },
+        btn(done ? 'Corrigir' : 'Lançar', () => openResultDialog(m), done ? 'sm' : 'sm pri'),
+        done ? btn('Apagar', () => { m.sets = null; m.wo = null; m.ts = 0; markDirty('Resultado removido.'); }, 'sm danger') : null
       ) : null
     );
   }
 
   function vGames() {
-    let list = [...data.matches].filter(m => getPlayer(m.a) && getPlayer(m.b)).sort((a, b) => (b.ts || 0) - (a.ts || 0));
-    if (gameFilterStatus === 'PEND') list = list.filter(m => !((m.sets && m.sets.length) || m.wo));
-    if (gameFilterStatus === 'DONE') list = list.filter(m => (m.sets && m.sets.length) || m.wo);
-    if (gameFilterComp !== 'TODOS') list = list.filter(m => m.comp === gameFilterComp);
-    if (gameFilterPlayer !== 'TODOS') list = list.filter(m => m.a === gameFilterPlayer || m.b === gameFilterPlayer);
+    const { deltas } = computeAll();
+    let list = [...state.matches].filter(m => getPlayer(m.a) && getPlayer(m.b));
+    if (gameComp === 'liga') list = list.filter(m => m.comp === 'liga');
+    if (gameComp === 'amistoso') list = list.filter(m => m.comp === 'amistoso');
+    if (gameComp === 'camp') list = list.filter(m => m.comp !== 'liga' && m.comp !== 'amistoso');
+    if (gameStatus === 'PEND') list = list.filter(m => !((m.sets && m.sets.length) || m.wo));
+    if (gameStatus === 'DONE') list = list.filter(m => (m.sets && m.sets.length) || m.wo);
+    list.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
+    return [el('section', { className: 'card' },
+      el('div', { className: 'row', style: 'justify-content:space-between; margin-bottom:10px;' },
+        el('h2', { style: 'margin:0; font-size:1.15rem;' }, 'Jogos & Agenda'),
+        adminMode ? el('div', { className: 'row' },
+          btn('Regras & Pesos', openConfigModal, 'sm'),
+          btn('+ Amistoso', openFriendlyModal, 'sm pri')
+        ) : null
+      ),
+      el('div', { className: 'row', style: 'margin-bottom:10px;' },
+        el('select', { onchange: e => { gameComp = e.target.value; render(); } },
+          el('option', { value: 'TODOS', selected: gameComp === 'TODOS' }, 'Todas competições'),
+          el('option', { value: 'liga', selected: gameComp === 'liga' }, 'Liga'),
+          el('option', { value: 'camp', selected: gameComp === 'camp' }, 'Campeonatos'),
+          el('option', { value: 'amistoso', selected: gameComp === 'amistoso' }, 'Amistosos')
+        ),
+        el('select', { onchange: e => { gameStatus = e.target.value; render(); } },
+          el('option', { value: 'TODOS', selected: gameStatus === 'TODOS' }, 'Todos status'),
+          el('option', { value: 'PEND', selected: gameStatus === 'PEND' }, 'Pendentes'),
+          el('option', { value: 'DONE', selected: gameStatus === 'DONE' }, 'Realizados')
+        )
+      ),
+      list.length ? list.map(m => matchRow(m, deltas)) : el('p', { className: 'mut' }, 'Nenhuma partida encontrada.')
+    )];
+  }
+
+  function openFriendlyModal() {
+    if (state.players.length < 2) { setErr('Inscreva ao menos 2 jogadores.'); return; }
+    const a = el('select', null, ...state.players.map(p => el('option', { value: p.id }, upper(p.name))));
+    const b = el('select', null, ...state.players.map(p => el('option', { value: p.id }, upper(p.name))));
+    b.value = state.players[1].id;
+    openDialog('Novo Amistoso', [el('div', { className: 'grid-2' }, a, b)], async () => {
+      if (a.value === b.value) return 'Escolha jogadores diferentes.';
+      const m = { id: uid(), a: a.value, b: b.value, comp: 'amistoso', toWin: 2, target: 11, date: iso(new Date()), sets: null, ts: 0 };
+      setTimeout(() => openResultDialog(m));
+    }, 'Informar placar');
+  }
+
+  function vCalendar() {
+    const months = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+    const pct = dStr => {
+      if (!dStr) return 0;
+      const d = new Date(dStr + 'T12:00'), st = new Date(calYear, 0, 1);
+      return Math.max(0, Math.min(100, ((d - st) / 86400000) / 365 * 100));
+    };
+    const items = OFFICIAL_CAL.map(c => state.tournaments.find(t => t.id === c.id) || c);
+
+    const rows = [
+      el('div', { style: 'font-size:0.78rem; font-weight:700;' }, 'Brasileirão PingPARCE'),
+      el('div', { className: 'gantt-track' }, el('div', { className: 'gantt-bar', style: 'left:1%; width:90%; background:var(--acc);' }, 'Liga Jan–Nov (1.0×)'))
+    ];
+    for (const t of items) {
+      const l = pct(t.startDate), w = Math.max(6, pct(t.endDate) - l);
+      const col = t.isMajor ? '#d4a017' : (SECTOR_COLORS[t.sector] || '#08684a');
+      rows.push(
+        el('div', { style: 'font-size:0.78rem; font-weight:700;' }, t.name),
+        el('div', { className: 'gantt-track' }, el('div', { className: 'gantt-bar', style: `left:${l}%; width:${w}%; background:${col};`, onclick: () => { tab = 'camp'; render(); } }, `${brShort(t.startDate)}–${brShort(t.endDate)} (${t.weight}×)`))
+      );
+    }
 
     return [
       el('section', { className: 'card' },
         el('div', { className: 'row', style: 'justify-content:space-between; margin-bottom:10px;' },
-          el('h2', { className: 'font-sport', style: 'font-size:1.55rem; margin:0;' }, 'Jogos & Resultados'),
-          isAdmin() ? btn('+ Lançar Amistoso', openFriendlyModal, 'pri sm') : null
+          el('h2', { style: 'margin:0; font-size:1.15rem;' }, `Calendário Geral ${calYear}`),
+          el('select', { onchange: e => { calYear = +e.target.value; render(); } }, [2026, 2027, 2028].map(y => el('option', { value: y, selected: y === calYear }, y)))
         ),
-        el('div', { className: 'row', style: 'margin-bottom:12px;' },
-          el('select', { onchange: e => { gameFilterStatus = e.target.value; render(); } },
-            el('option', { value: 'TODOS', selected: gameFilterStatus === 'TODOS' }, 'Todos os status'),
-            el('option', { value: 'PEND', selected: gameFilterStatus === 'PEND' }, 'Pendentes'),
-            el('option', { value: 'DONE', selected: gameFilterStatus === 'DONE' }, 'Realizados')
+        el('div', { className: 'gantt' }, el('div', { className: 'gantt-grid' },
+          el('div', { className: 'gantt-head', style: 'text-align:left;' }, 'Evento'),
+          ...months.map(m => el('div', { className: 'gantt-head' }, m)), ...rows
+        ))
+      ),
+      el('div', { className: 'grid-2' }, ...items.map(t => {
+        const created = state.tournaments.find(x => x.id === t.id);
+        return el('section', { className: t.isMajor ? 'card card-gold' : 'card', style: 'margin:0;' },
+          el('div', { className: 'row', style: 'justify-content:space-between;' },
+            el('strong', null, t.name),
+            t.isMajor ? el('span', { className: 'pill pill-gold' }, '★ MAJOR') : sectorBadge(t.sector)
           ),
-          el('select', { onchange: e => { gameFilterComp = e.target.value; render(); } },
-            el('option', { value: 'TODOS' }, 'Todas as competições'),
-            el('option', { value: 'liga' }, 'Liga'),
-            el('option', { value: 'amistoso' }, 'Amistosos'),
-            ...data.tournaments.map(t => el('option', { value: t.id, selected: gameFilterComp === t.id }, t.name))
+          el('div', { className: 'row', style: 'margin:6px 0;' },
+            el('span', { className: 'pill pill-mut' }, `${brShort(t.startDate)} – ${brShort(t.endDate)}`),
+            el('span', { className: 'pill pill-ora' }, `${t.weight}×`)
           ),
-          el('select', { onchange: e => { gameFilterPlayer = e.target.value; render(); } },
-            el('option', { value: 'TODOS' }, 'Todos os jogadores'),
-            ...data.players.map(p => el('option', { value: p.id, selected: gameFilterPlayer === p.id }, upper(p.name)))
-          )
-        ),
-        list.length ? list.map(renderMatchRow) : el('p', { className: 'mut' }, 'Nenhuma partida encontrada.')
+          created
+            ? btn('Abrir campeonato', () => { tab = 'camp'; openTId = created.id; tSub = 'cfg'; render(); }, 'sm pri')
+            : (adminMode ? btn('Criar em 1 clique', () => createOfficial(t), 'sm pri') : el('span', { className: 'mut' }, 'Agendado'))
+        );
+      }))
+    ];
+  }
+
+  function createOfficial(c) {
+    state.tournaments.push({
+      id: c.id, name: c.name, sector: c.sector, isMajor: !!c.isMajor,
+      startDate: c.startDate, endDate: c.endDate, status: 'Agendado',
+      weight: c.weight, hasGroups: c.hasGroups, groupCount: c.groupCount || 2,
+      qualifyPerGroup: c.qualifyPerGroup || 2, seedId: '', seedDirectKO: true,
+      toWin: c.toWin || 2, finalToWin: c.finalToWin || 3, target: c.target || 11,
+      players: state.players.map(p => p.id), groups: {}, bracket: {}
+    });
+    openTId = c.id; tSub = 'cfg'; tab = 'camp';
+    markDirty(`${c.name} criado!`);
+  }
+
+  function vCups() {
+    const t = state.tournaments.find(x => x.id === openTId);
+    if (t) return vCupEditor(t);
+
+    return [
+      el('section', { className: 'card' },
+        el('div', { className: 'row', style: 'justify-content:space-between;' },
+          el('h2', { style: 'margin:0; font-size:1.15rem;' }, 'Campeonatos ARCE'),
+          adminMode ? btn('+ Novo personalizado', () => createOfficial({ id: 't-' + uid(), name: 'Torneio Interno', sector: 'GERAL', startDate: iso(new Date()), endDate: iso(new Date()), weight: 1.5, hasGroups: true }), 'sm pri') : null
+        )
+      ),
+      state.tournaments.length ? el('div', { className: 'grid-2' }, ...state.tournaments.map(t => {
+        const pod = getPodium(t);
+        return el('section', { className: t.isMajor ? 'card card-gold' : 'card', style: 'margin:0;' },
+          el('div', { className: 'row', style: 'justify-content:space-between;' }, el('strong', null, t.name), t.isMajor ? el('span', { className: 'pill pill-gold' }, 'MAJOR') : sectorBadge(t.sector)),
+          el('div', { className: 'row', style: 'margin:6px 0;' }, el('span', { className: 'pill pill-ora' }, `${t.weight}×`), el('span', { className: 'pill pill-soft' }, t.status)),
+          pod.champion ? el('div', { style: 'margin-bottom:6px; font-weight:700;' }, `🏆 ${pName(pod.champion)}`) : null,
+          btn('Abrir', () => { openTId = t.id; tSub = 'cfg'; render(); }, 'sm pri')
+        );
+      })) : el('section', { className: 'card' }, el('p', { className: 'mut' }, 'Nenhum campeonato criado ainda. Clique em um dos 6 oficiais abaixo.')),
+      el('section', { className: 'card' },
+        el('h3', { style: 'margin-top:0;' }, '6 Campeonatos Oficiais ARCE'),
+        el('div', { className: 'row' }, ...OFFICIAL_CAL.filter(c => !state.tournaments.some(x => x.id === c.id)).map(c =>
+          adminMode ? btn(`+ ${c.name}`, () => createOfficial(c), c.isMajor ? 'sm gold' : 'sm') : el('span', { className: 'pill pill-mut' }, c.name)
+        ))
       )
     ];
   }
 
-  function openFriendlyModal() {
-    if (data.players.length < 2) { showErr('Inscreva pelo menos 2 jogadores.'); return; }
-    const aSel = el('select', null, ...data.players.map(p => el('option', { value: p.id }, upper(p.name))));
-    const bSel = el('select', null, ...data.players.map(p => el('option', { value: p.id }, upper(p.name))));
-    bSel.value = data.players[1].id;
-    openDialog('Novo Amistoso', [
-      el('div', { className: 'grid-2' },
-        el('div', { className: 'field' }, el('label', null, 'Jogador 1'), aSel),
-        el('div', { className: 'field' }, el('label', null, 'Jogador 2'), bSel)
-      )
-    ], async () => {
-      if (aSel.value === bSel.value) return 'Escolha jogadores diferentes.';
-      const m = { a: aSel.value, b: bSel.value, comp: 'amistoso', toWin: 2, target: 11, date: iso(new Date()), sets: null, ts: 0 };
-      setTimeout(() => openResultDialog(uid(), m));
-    }, 'Informar Placar');
+  function vCupEditor(t) {
+    const head = el('div', { className: 'row', style: 'justify-content:space-between; margin-bottom:10px;' },
+      el('div', { className: 'row' }, btn('← Voltar', () => { openTId = ''; render(); }, 'sm'), el('h2', { style: 'margin:0;' }, t.name), t.isMajor ? el('span', { className: 'pill pill-gold' }, 'MAJOR') : sectorBadge(t.sector)),
+      el('span', { className: 'pill pill-ora' }, `${t.weight}×`)
+    );
+    const sub = el('div', { className: 'sub-nav' },
+      btn('Configuração', () => { tSub = 'cfg'; render(); }, tSub === 'cfg' ? 'sm pri' : 'sm'),
+      btn('Fase de Grupos', () => { tSub = 'grupos'; render(); }, tSub === 'grupos' ? 'sm pri' : 'sm'),
+      btn('Mata-mata', () => { tSub = 'ko'; render(); }, tSub === 'ko' ? 'sm pri' : 'sm'),
+      btn('Resumo', () => { tSub = 'resumo'; render(); }, tSub === 'resumo' ? 'sm pri' : 'sm')
+    );
+
+    let body = null;
+    if (tSub === 'cfg') {
+      const nm = el('input', { value: t.name, disabled: !adminMode });
+      const wt = el('input', { type: 'number', step: '0.1', value: t.weight, disabled: !adminMode });
+      const st = el('input', { type: 'date', value: t.startDate || '', disabled: !adminMode });
+      const en = el('input', { type: 'date', value: t.endDate || '', disabled: !adminMode });
+      const status = el('select', { disabled: !adminMode }, ...['Agendado', 'Fase de Grupos', 'Mata-mata', 'Finalizado'].map(s => el('option', { value: s, selected: s === t.status }, s)));
+      const seed = el('select', { disabled: !adminMode },
+        el('option', { value: '' }, 'Sem cabeça de chave'),
+        ...state.players.map(p => el('option', { value: p.id, selected: p.id === t.seedId }, `${upper(p.name)} (${p.sector})`))
+      );
+      const seedDirect = el('input', { type: 'checkbox', checked: !!t.seedDirectKO, disabled: !adminMode });
+      const hasGrp = el('input', { type: 'checkbox', checked: !!t.hasGroups, disabled: !adminMode });
+
+      body = el('section', { className: 'card' },
+        el('div', { className: 'grid-2' },
+          el('div', { className: 'field' }, el('label', null, 'Nome'), nm),
+          el('div', { className: 'field' }, el('label', null, 'Status'), status),
+          el('div', { className: 'field' }, el('label', null, 'Início'), st),
+          el('div', { className: 'field' }, el('label', null, 'Fim'), en),
+          el('div', { className: 'field' }, el('label', null, 'Peso na Nota'), wt),
+          el('div', { className: 'field' }, el('label', null, 'Cabeça de Chave do Setor'), seed)
+        ),
+        el('div', { className: 'row', style: 'margin:8px 0;' },
+          el('label', { className: 'chk' }, seedDirect, 'Cabeça de chave direto no mata-mata'),
+          el('label', { className: 'chk' }, hasGrp, 'Ativar Fase de Grupos')
+        ),
+        adminMode ? el('div', { className: 'row', style: 'margin-top:12px;' },
+          btn('Salvar configuração', () => {
+            t.name = nm.value.trim() || t.name; t.weight = +wt.value || 1.5;
+            t.startDate = st.value; t.endDate = en.value; t.status = status.value;
+            t.seedId = seed.value; t.seedDirectKO = seedDirect.checked; t.hasGroups = hasGrp.checked;
+            markDirty('Configuração do campeonato salva.');
+          }, 'pri'),
+          btn('Excluir campeonato', () => {
+            state.tournaments = state.tournaments.filter(x => x.id !== t.id);
+            openTId = ''; markDirty('Campeonato excluído.');
+          }, 'sm danger')
+        ) : null
+      );
+    } else if (tSub === 'grupos') {
+      const grpKeys = Object.keys(t.groups || {});
+      body = el('section', { className: 'card' },
+        adminMode ? el('div', { className: 'row', style: 'margin-bottom:10px;' },
+          btn('🎲 Sortear 2 Grupos', () => drawGroups(t, 2), 'sm pri'),
+          btn('🎲 Sortear 4 Grupos', () => drawGroups(t, 4), 'sm'),
+          btn('⚡ Avançar para Mata-mata', () => koFromGroups(t), 'sm gold')
+        ) : null,
+        grpKeys.length ? grpKeys.map(gk => {
+          const ids = t.groups[gk] || [];
+          const gms = state.matches.filter(m => m.comp === t.id && m.stage === 'group' && m.group === gk);
+          return el('div', { className: 'card', style: 'background:var(--card-alt);' },
+            el('h3', { style: 'margin-top:0;' }, `Grupo ${gk}`),
+            el('div', { className: 'row', style: 'margin-bottom:8px;' }, ids.map(id => el('span', { className: 'pill pill-soft' }, pName(id)))),
+            gms.map(m => matchRow(m, null))
+          );
+        }) : el('p', { className: 'mut' }, 'Nenhum grupo sorteado ainda.')
+      );
+    } else if (tSub === 'ko') {
+      const brk = t.bracket || {};
+      const rounds = brk.rounds || [];
+      body = el('section', { className: 'card' },
+        adminMode ? el('div', { className: 'row', style: 'margin-bottom:10px;' },
+          btn('Gerar Chave (4)', () => buildKO(t, 4), 'sm'),
+          btn('Gerar Chave (8)', () => buildKO(t, 8), 'sm pri'),
+          btn('Gerar Chave (16)', () => buildKO(t, 16), 'sm')
+        ) : null,
+        rounds.length ? el('div', { className: 'bracket-scroll' }, el('div', { className: 'bracket' }, rounds.map((rIds, ri) => {
+          const title = rIds.length === 1 ? 'Final' : rIds.length === 2 ? 'Semifinal' : rIds.length === 4 ? 'Quartas' : 'Oitavas';
+          return el('div', { className: 'b-round' }, el('div', { className: 'b-round-title' }, title), ...rIds.map(mId => {
+            const m = state.matches.find(x => x.id === mId); if (!m) return null;
+            const w = setsWon(m), winId = winner(m);
+            return el('div', { className: 'b-game' },
+              [m.a, m.b].map((pid, k) => el('div', { className: `b-slot ${winId && winId === pid ? 'winner' : ''}` },
+                el('span', null, pid === t.seedId ? '★ ' : '', pName(pid)),
+                el('span', { className: 'b-score' }, (m.sets && m.sets.length) || m.wo ? w[k] : '-')
+              )),
+              adminMode && m.a && m.b ? btn((m.sets && m.sets.length) || m.wo ? 'Corrigir' : 'Lançar', () => openResultDialog(m), 'sm pri') : null
+            );
+          }));
+        }))) : el('p', { className: 'mut' }, 'Nenhuma chave gerada.')
+      );
+    } else {
+      const pod = getPodium(t);
+      const { deltas } = computeAll();
+      const ms = state.matches.filter(m => m.comp === t.id);
+      body = el('section', { className: 'card' },
+        pod.champion ? el('div', { className: 'card card-gold', style: 'text-align:center;' },
+          el('div', { style: 'font-size:1.5rem; font-weight:900;' }, `🏆 CAMPEÃO: ${pName(pod.champion)}`),
+          pod.runnerUp ? el('div', { className: 'mut' }, `🥈 Vice: ${pName(pod.runnerUp)}`) : null
+        ) : null,
+        ms.length ? ms.map(m => matchRow(m, deltas)) : el('p', { className: 'mut' }, 'Sem partidas ainda.')
+      );
+    }
+    return [head, sub, body];
   }
 
-  /* --------------------------------------------------------------------------
-   * TELA 5: ESTATÍSTICAS & H2H
-   * -------------------------------------------------------------------------- */
+  function drawGroups(t, count) {
+    const pool = state.players.map(p => p.id).filter(id => !(t.seedDirectKO && id === t.seedId));
+    const letters = ['A', 'B', 'C', 'D'].slice(0, count);
+    const groups = {}; letters.forEach(l => groups[l] = []);
+    pool.forEach((id, i) => groups[letters[i % count]].push(id));
+    t.groups = groups;
+    for (const l of letters) {
+      const ids = groups[l];
+      for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
+        const id = `${t.id}-g${l}-${ids[i]}-${ids[j]}`;
+        if (!state.matches.some(m => m.id === id)) {
+          state.matches.push({ id, a: ids[i], b: ids[j], comp: t.id, stage: 'group', group: l, toWin: t.toWin || 2, target: t.target || 11, date: t.startDate || '', sets: null, ts: 0 });
+        }
+      }
+    }
+    markDirty('Grupos sorteados!');
+  }
+
+  function koFromGroups(t) {
+    const ids = [];
+    if (t.seedDirectKO && t.seedId) ids.push(t.seedId);
+    for (const gk of Object.keys(t.groups || {})) ids.push(...(t.groups[gk] || []).slice(0, t.qualifyPerGroup || 2));
+    const uniq = [...new Set(ids)];
+    buildKO(t, uniq.length <= 4 ? 4 : uniq.length <= 8 ? 8 : 16, uniq);
+  }
+
+  function buildKO(t, size, custom) {
+    const pool = custom || state.players.map(p => p.id);
+    const slots = pool.slice(0, size);
+    while (slots.length < size) slots.push(null);
+    const rounds = []; let cur = size / 2, r = 0, finalId = '';
+    while (cur >= 1) {
+      const rIds = [];
+      for (let i = 0; i < cur; i++) {
+        const id = `${t.id}-ko-r${r}-${i}`;
+        const isFinal = cur === 1, isSf = cur === 2;
+        if (isFinal) finalId = id;
+        const m = { id, a: r === 0 ? slots[i * 2] : null, b: r === 0 ? slots[i * 2 + 1] : null, comp: t.id, stage: isFinal ? 'final' : isSf ? 'sf' : 'ko', toWin: isFinal ? (t.finalToWin || 3) : (t.toWin || 2), target: t.target || 11, date: t.endDate || '', sets: null, ts: 0 };
+        state.matches = state.matches.filter(x => x.id !== id);
+        state.matches.push(m);
+        rIds.push(id);
+      }
+      rounds.push(rIds); cur /= 2; r++;
+    }
+    t.bracket = { size, rounds, finalId };
+    tSub = 'ko'; markDirty('Chave de mata-mata gerada!');
+  }
+
   function vStats() {
-    const all = computeStats(playedMatches());
+    const { all } = computeAll();
     const act = all.filter(p => p.j);
-    if (!act.length) return [el('section', { className: 'card' }, el('p', { className: 'mut' }, 'Lance o primeiro resultado para ver estatísticas e confrontos diretos.'))];
-
-    const bestAtk = [...act].sort((a, b) => (b.pm / b.j) - (a.pm / a.j))[0];
-    const bestDef = [...act].sort((a, b) => (a.ps / a.j) - (b.ps / b.j))[0];
-    const mostGames = [...act].sort((a, b) => b.j - a.j)[0];
-    const mostTitles = [...all].sort((a, b) => b.titles - a.titles)[0];
-
+    if (!act.length) return [el('section', { className: 'card' }, el('p', { className: 'mut' }, 'Lance o primeiro resultado para ver as estatísticas.'))];
     if (!getPlayer(h2h[0])) h2h[0] = all[0].id;
     if (!getPlayer(h2h[1])) h2h[1] = (all[1] || all[0]).id;
-    const duel = playedMatches().filter(m => (m.a === h2h[0] && m.b === h2h[1]) || (m.a === h2h[1] && m.b === h2h[0]));
-    const w0 = duel.filter(m => matchWinner(m) === h2h[0]).length;
-    const w1 = duel.length - w0;
+    const duel = played().filter(m => (m.a === h2h[0] && m.b === h2h[1]) || (m.a === h2h[1] && m.b === h2h[0]));
+    const w0 = duel.filter(m => winner(m) === h2h[0]).length;
 
-    return [
-      el('div', { className: 'kpi-grid' },
-        el('div', { className: 'kpi' }, el('div', { className: 'kpi-label' }, 'Melhor Ataque'), el('div', { className: 'kpi-val' }, bestAtk.name), el('div', { className: 'mut' }, `${(bestAtk.pm / bestAtk.j).toFixed(1)} pts/jogo`)),
-        el('div', { className: 'kpi ora' }, el('div', { className: 'kpi-label' }, 'Melhor Defesa'), el('div', { className: 'kpi-val' }, bestDef.name), el('div', { className: 'mut' }, `${(bestDef.ps / bestDef.j).toFixed(1)} pts sofridos/jogo`)),
-        el('div', { className: 'kpi' }, el('div', { className: 'kpi-label' }, 'Mais Jogos'), el('div', { className: 'kpi-val' }, mostGames.name), el('div', { className: 'mut' }, `${mostGames.j} partida(s)`)),
-        el('div', { className: 'kpi gold' }, el('div', { className: 'kpi-label' }, 'Mais Títulos'), el('div', { className: 'kpi-val' }, mostTitles.titles ? mostTitles.name : '—'), el('div', { className: 'mut' }, `${mostTitles.titles} título(s)`))
+    return [el('section', { className: 'card' },
+      el('h2', { style: 'margin-top:0;' }, 'Confronto Direto (H2H)'),
+      el('div', { className: 'grid-2' },
+        el('select', { onchange: e => { h2h[0] = e.target.value; render(); } }, ...all.map(p => el('option', { value: p.id, selected: p.id === h2h[0] }, p.name))),
+        el('select', { onchange: e => { h2h[1] = e.target.value; render(); } }, ...all.map(p => el('option', { value: p.id, selected: p.id === h2h[1] }, p.name)))
       ),
-      el('section', { className: 'card' },
-        el('h2', { className: 'font-sport', style: 'font-size:1.5rem; margin:0 0 10px;' }, 'Confronto Direto (H2H)'),
-        el('div', { className: 'grid-2' },
-          el('select', { onchange: e => { h2h[0] = e.target.value; render(); } }, ...all.map(p => el('option', { value: p.id, selected: p.id === h2h[0] }, p.name))),
-          el('select', { onchange: e => { h2h[1] = e.target.value; render(); } }, ...all.map(p => el('option', { value: p.id, selected: p.id === h2h[1] }, p.name)))
-        ),
-        el('div', { className: 'row', style: 'justify-content:center; gap:20px; margin:16px 0;' },
-          playerLink(h2h[0]),
-          el('div', { className: 'font-sport', style: 'font-size:2.4rem; font-weight:800;' }, `${w0} × ${w1}`),
-          playerLink(h2h[1])
-        ),
-        duel.map(renderMatchRow)
+      el('div', { className: 'row', style: 'justify-content:center; gap:18px; margin:16px 0; font-size:1.4rem; font-weight:900;' },
+        playerBtn(h2h[0]), `${w0} × ${duel.length - w0}`, playerBtn(h2h[1])
       )
-    ];
+    )];
   }
 
-  /* --------------------------------------------------------------------------
-   * TELA 6: JOGADORES & PESOS DA NOTA
-   * -------------------------------------------------------------------------- */
   function vPlayers() {
-    const list = computeStats(playedMatches()).sort(byNota);
-    const w = getWeights();
-
+    const { all } = computeAll();
+    const w = state.config.weights;
     return [
       el('section', { className: 'card' },
-        el('div', { className: 'row', style: 'justify-content:space-between; margin-bottom:12px;' },
-          el('h2', { className: 'font-sport', style: 'font-size:1.55rem; margin:0;' }, `Jogadores (${list.length})`),
-          isAdmin() ? btn('+ Inscrever Jogador', () => openPlayerForm(), 'pri') : null
+        el('div', { className: 'row', style: 'justify-content:space-between; margin-bottom:10px;' },
+          el('h2', { style: 'margin:0;' }, `Jogadores (${all.length})`),
+          adminMode ? btn('+ Inscrever Jogador', () => openPlayerForm(), 'sm pri') : null
         ),
-        el('div', { className: 'grid-2' },
-          ...list.map(p => {
-            const raw = getPlayer(p.id);
-            return el('div', { className: 'card', style: 'margin:0; background:var(--card-alt); display:flex; align-items:center; justify-content:space-between; gap:10px;' },
-              el('div', { style: 'cursor:pointer;', onclick: () => openProfileModal(p.id) },
-                el('div', { className: 'row' },
-                  avatarEl(raw),
-                  el('div', null,
-                    el('div', { className: 'uppercase-name', style: 'font-weight:800;' }, p.name),
-                    el('div', { className: 'row', style: 'margin-top:2px;' }, sectorPill(p.sector), el('span', { className: 'pill pill-ora' }, `Nota ${p.nota}`))
-                  )
-                )
-              ),
-              isAdmin() ? el('div', { className: 'row' },
-                btn('Editar', () => openPlayerForm(raw), 'sm'),
-                !p.all ? btn('Remover', () => writeDoc('players', p.id, null), 'sm danger') : null
-              ) : null
-            );
-          })
-        )
+        el('div', { className: 'grid-2' }, ...all.sort(byNota).map(p => {
+          const raw = getPlayer(p.id);
+          return el('div', { className: 'card', style: 'margin:0; background:var(--card-alt); display:flex; align-items:center; justify-content:space-between; gap:8px;' },
+            el('div', { className: 'row', style: 'cursor:pointer;', onclick: () => openProfile(p.id) },
+              avatarEl(raw),
+              el('div', null, el('div', { className: 'uppercase', style: 'font-weight:800;' }, p.name), el('div', { className: 'row' }, sectorBadge(p.sector), el('span', { className: 'pill pill-ora' }, `Nota ${p.nota}`)))
+            ),
+            adminMode ? el('div', { className: 'row' }, btn('Editar', () => openPlayerForm(raw), 'sm')) : null
+          );
+        }))
       ),
       el('section', { className: 'card' },
-        el('h2', { className: 'font-sport', style: 'font-size:1.4rem; margin:0 0 8px;' }, 'Pesos e Como Funciona a Nota (0 a 100)'),
-        el('p', { className: 'mut', style: 'margin:0 0 8px;' }, `Todos começam com Nota 50 (Elo 1000). A cada jogo a nota sobe ou desce conforme o peso da competição e a força do adversário:`),
+        el('h3', { style: 'margin-top:0;' }, 'Como funciona a Nota ponderada (0–100)'),
+        el('p', { className: 'mut' }, 'Todos começam em 50 (Elo 1000). A variação depende da força do adversário, margem de pontos e peso da competição:'),
         el('div', { className: 'row' },
-          el('span', { className: 'pill pill-mut' }, `Amistoso: ${w.amistoso}x`),
-          el('span', { className: 'pill pill-soft' }, `Liga PingPARCE: ${w.liga}x`),
-          el('span', { className: 'pill pill-ora' }, `Campeonatos de Setor: ${w.setor}x`),
-          el('span', { className: 'pill pill-gold' }, `WWT ARCE (Outubro): ${w.wwt}x`)
+          el('span', { className: 'pill pill-mut' }, `Amistoso: ${w.amistoso}×`),
+          el('span', { className: 'pill pill-soft' }, `Liga: ${w.liga}×`),
+          el('span', { className: 'pill pill-ora' }, `Setoriais: ${w.setor}×`),
+          el('span', { className: 'pill pill-gold' }, `WWT ARCE: ${w.wwt}×`)
         )
       )
     ];
   }
 
-  /* --------------------------------------------------------------------------
-   * RENDERIZAÇÃO PRINCIPAL & INICIALIZAÇÃO
-   * -------------------------------------------------------------------------- */
+  /* ------------------------------------------------------------------------
+   * RENDER PRINCIPAL & BOOT
+   * ------------------------------------------------------------------------ */
   const TABS = [
-    ['inicio', '🏆 Início', vHome],
-    ['calendario', '📅 Calendário', vCalendar],
-    ['camp', '🥇 Campeonatos', vCups],
-    ['jogos', '🏓 Jogos', vGames],
-    ['stats', '📊 Estatísticas', vStats],
-    ['jog', '👥 Jogadores', vPlayers]
+    ['inicio', 'Início', vHome],
+    ['jogos', 'Jogos', vGames],
+    ['calendario', 'Calendário', vCalendar],
+    ['camp', 'Campeonatos', vCups],
+    ['stats', 'Estatísticas', vStats],
+    ['jog', 'Jogadores', vPlayers]
   ];
 
   function render() {
     if (!ready) return;
-    $('adminBtn').textContent = isAdmin() ? '🔓 Admin' : '🔒 Visualização';
-    $('adminBtn').className = isAdmin() ? 'sm pri' : 'sm';
-    $('nav').replaceChildren(...TABS.map(([k, label]) =>
-      el('button', { type: 'button', 'aria-current': String(k === tab), onclick: () => { tab = k; showErr(''); render(); } }, label)
-    ));
-    const active = TABS.find(x => x[0] === tab) || TABS[0];
-    $('view').replaceChildren(...active[2]().flat().filter(Boolean));
+    $('syncPill').textContent = dirtyCount > 0 && adminMode ? `Admin · ${dirtyCount} pendente(s)` : syncLabel;
+    $('syncPill').className = 'sync-pill' + (dirtyCount > 0 && adminMode ? ' dirty' : '');
+    $('adminBtn').textContent = adminMode ? '🔓 Admin' : '🔒 Admin';
+    $('adminBtn').className = adminMode ? 'sm pri' : 'sm';
+
+    const pb = $('pubBar');
+    if (adminMode) {
+      pb.hidden = false;
+      const autoChk = el('input', { type: 'checkbox', checked: autoPublish, onchange: () => { autoPublish = autoChk.checked; saveLS(LS_AUTO, autoPublish); } });
+      pb.replaceChildren(el('div', { className: 'pub-bar-inner' },
+        el('div', { className: 'row' },
+          el('strong', { style: 'font-size:0.86rem;' }, dirtyCount > 0 ? `⚠️ ${dirtyCount} alteração(ões) não publicada(s)` : '✅ Tudo salvo no GitHub'),
+          el('span', { className: 'mut' }, `(${payloadSizeKB()} KB)`)
+        ),
+        el('div', { className: 'row' },
+          el('label', { className: 'chk' }, autoChk, 'Auto-publicar'),
+          btn('↻ Recarregar do GitHub', () => validateAndLoadAdmin(ghToken, false), 'sm'),
+          btn(publishing ? 'Publicando…' : '☁️ Publicar no GitHub', () => publishToGitHub(false), dirtyCount > 0 ? 'sm pri' : 'sm')
+        )
+      ));
+    } else {
+      pb.hidden = true;
+    }
+
+    $('nav').replaceChildren(...TABS.map(([k, t]) => el('button', { type: 'button', 'aria-current': String(k === tab), onclick: () => { tab = k; setErr(''); render(); } }, t)));
+    $('view').replaceChildren(...(TABS.find(x => x[0] === tab) || TABS[0])[2]().flat().filter(Boolean));
   }
 
-  // Tema
-  const savedTheme = loadLS('pp3-theme', '');
+  const savedTheme = loadLS(LS_THEME, '');
   if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
   $('themeBtn').onclick = () => {
-    const cur = document.documentElement.getAttribute('data-theme');
-    const next = cur === 'dark' ? 'light' : 'dark';
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
-    saveLS('pp3-theme', next);
+    saveLS(LS_THEME, next);
   };
   $('adminBtn').onclick = openAdminModal;
   $('logoBtn').onclick = () => { tab = 'inicio'; openTId = ''; render(); };
 
-  // Boot Firebase ou LocalStorage Fallback
-  async function boot() {
-    try {
-      if (typeof __firebase_config !== 'undefined') {
-        const cfg = JSON.parse(__firebase_config);
-        fbApp = initializeApp(cfg);
-        fbAuth = getAuth(fbApp);
-        fbDb = getFirestore(fbApp);
-        useFirebase = true;
-
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(fbAuth, __initial_auth_token);
-        } else {
-          await signInAnonymously(fbAuth);
-        }
-        fbUser = fbAuth.currentUser;
-        onAuthStateChanged(fbAuth, u => { fbUser = u; render(); });
-
-        const got = new Set();
-        for (const col of COLS) {
-          onSnapshot(collection(fbDb, 'artifacts', appId, 'public', 'data', col), snap => {
-            data[col] = snap.docs.map(d => ({ ...d.data(), id: d.id }));
-            got.add(col);
-            if (got.size === COLS.length) {
-              ensureDefaultTournaments();
-              ready = true;
-              $('banner').textContent = '🟢 Conectado à nuvem (Firebase Firestore).';
-              render();
-            }
-          }, err => console.error('Firestore err:', err));
-        }
-        return;
-      }
-    } catch (e) {
-      console.warn('Fallback para localStorage:', e);
+  (async () => {
+    if (ghToken) {
+      await validateAndLoadAdmin(ghToken, true);
+    } else {
+      await loadPublicDados();
     }
-
-    // Fallback offline/standalone
-    useFirebase = false;
-    for (const c of COLS) data[c] = loadLS('pp3-' + c, []);
-    await ensureDefaultTournaments();
     ready = true;
-    $('banner').textContent = '🟡 Modo local (offline): os dados ficam salvos neste navegador. Clique em "Visualização" para ativar edição ou exportar backup.';
     render();
-  }
-
-  boot();
+  })();
+})();
 </script>
 </body>
 </html>

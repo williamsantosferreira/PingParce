@@ -1277,21 +1277,19 @@
 
   function openResultDialog(m) {
     if (!adminMode) return;
-    let toWin = m.toWin || 2;
     const target = m.target || 11;
     const old = parseSets(m);
-    if (old.length > 0) {
-      const ow = setsWon(m);
-      const maxWon = Math.max(ow[0], ow[1]);
-      if (maxWon > toWin) toWin = maxWon;
-    }
+    let totalSets = old.length > 0 ? old.length : (m.setsCount || (m.toWin ? 2 * m.toWin - 1 : 3));
+    totalSets = Math.max(1, Math.min(20, Number(totalSets) || 3));
 
-    const fmtSel = el('select', null,
-      el('option', { value: '1', selected: toWin === 1 }, '1 set (MD1)'),
-      el('option', { value: '2', selected: toWin === 2 }, 'Melhor de 3 (vence quem fizer 2 sets)'),
-      el('option', { value: '3', selected: toWin === 3 }, 'Melhor de 5 (vence quem fizer 3 sets)'),
-      el('option', { value: '4', selected: toWin === 4 }, 'Melhor de 7 (vence quem fizer 4 sets)')
-    );
+    const setsInput = el('input', {
+      type: 'number',
+      min: 1,
+      max: 20,
+      step: 1,
+      inputMode: 'numeric',
+      value: String(totalSets)
+    });
 
     const grid = el('div', { className: 'sets-grid' });
     const metaTxt = el('p', { className: 'mut', style: 'margin:0 0 8px;' });
@@ -1299,12 +1297,11 @@
 
     function renderSetRows() {
       const prevVals = rows.map(([x, y]) => [x.value, y.value]);
-      const curToWin = Number(fmtSel.value) || 2;
-      const maxSets = 2 * curToWin - 1;
+      let nSets = Math.max(1, Math.min(20, Math.floor(Number(setsInput.value) || 1)));
       rows = [];
-      metaTxt.textContent = `Melhor de ${maxSets} · vence quem fizer ${curToWin} set(s) · set até ${target} pts · Peso ${matchWeight(m)}×`;
+      metaTxt.textContent = `${nSets} set(s) · set até ${target} pts · Peso ${matchWeight(m)}×`;
       grid.replaceChildren(el('span'), el('strong', null, pName(m.a)), el('strong', null, pName(m.b)));
-      for (let i = 0; i < maxSets; i++) {
+      for (let i = 0; i < nSets; i++) {
         const initA = prevVals[i] ? prevVals[i][0] : (old[i] ? String(old[i][0]) : '');
         const initB = prevVals[i] ? prevVals[i][1] : (old[i] ? String(old[i][1]) : '');
         const r = [
@@ -1316,7 +1313,12 @@
       }
     }
 
-    fmtSel.onchange = renderSetRows;
+    setsInput.oninput = renderSetRows;
+    setsInput.onchange = () => {
+      let nSets = Math.max(1, Math.min(20, Math.floor(Number(setsInput.value) || 1)));
+      setsInput.value = String(nSets);
+      renderSetRows();
+    };
     renderSetRows();
 
     const dt = el('input', { type: 'date', value: m.date || iso(new Date()) });
@@ -1324,8 +1326,8 @@
 
     openDialog('Lançar Resultado', [
       el('div', { className: 'field' },
-        el('label', null, 'Quantidade de sets da partida'),
-        fmtSel
+        el('label', null, 'Quantidade de sets (1 a 20)'),
+        setsInput
       ),
       metaTxt,
       grid,
@@ -1334,7 +1336,8 @@
         el('div', { className: 'field' }, el('label', null, 'Horário (opcional)'), tm)
       )
     ], async () => {
-      const curToWin = Number(fmtSel.value) || 2;
+      const nSets = Math.max(1, Math.min(20, Math.floor(Number(setsInput.value) || 0)));
+      if (!nSets) return 'Informe a quantidade de sets (1 a 20).';
       const out = [], w = [0, 0];
       for (const [x, y] of rows) {
         if (x.value === '' && y.value === '') continue;
@@ -1342,11 +1345,12 @@
         if (x.value === '' || y.value === '' || !Number.isInteger(a) || !Number.isInteger(b) || a < 0 || b < 0 || hi < target || dif < 2 || (hi > target && dif !== 2)) {
           return `Set inválido. Vai até ${target} com 2 pts de diferença.`;
         }
-        if (w[0] === curToWin || w[1] === curToWin) return 'Há sets extras após o fim.';
+        if (a === b) return 'Set empatado não é permitido.';
         w[a > b ? 0 : 1]++; out.push(a + '-' + b);
       }
-      if (Math.max(...w) !== curToWin) return `Alguém precisa ganhar ${curToWin} set(s).`;
-      const next = { ...m, toWin: curToWin, sets: out, date: dt.value, time: tm.value, ts: m.ts || Date.now() };
+      if (!out.length) return 'Preencha pelo menos 1 set.';
+      if (w[0] === w[1]) return 'A partida não pode terminar empatada em sets.';
+      const next = { ...m, setsCount: nSets, toWin: Math.max(w[0], w[1]), sets: out, date: dt.value, time: tm.value, ts: m.ts || Date.now() };
       const idx = state.matches.findIndex(x => x.id === next.id);
       if (idx >= 0) state.matches[idx] = next; else state.matches.push(next);
       if (next.stage === 'ko' || next.stage === '3rd') propagateKO(next);
@@ -2250,22 +2254,18 @@
             const a = el('select', null, ...state.players.map(p => el('option', { value: p.id }, upper(p.name))));
             const b = el('select', null, ...state.players.map(p => el('option', { value: p.id }, upper(p.name))));
             b.value = state.players[1].id;
-            const fmtAm = el('select', null,
-              el('option', { value: '1' }, '1 set (MD1)'),
-              el('option', { value: '2', selected: true }, 'Melhor de 3 (vence quem fizer 2 sets)'),
-              el('option', { value: '3' }, 'Melhor de 5 (vence quem fizer 3 sets)'),
-              el('option', { value: '4' }, 'Melhor de 7 (vence quem fizer 4 sets)')
-            );
+            const setsAm = el('input', { type: 'number', min: 1, max: 20, step: 1, inputMode: 'numeric', value: '3' });
             openDialog('Novo Amistoso', [
               el('div', { className: 'grid-2' },
                 el('div', { className: 'field' }, el('label', null, 'Jogador 1'), a),
                 el('div', { className: 'field' }, el('label', null, 'Jogador 2'), b)
               ),
-              el('div', { className: 'field' }, el('label', null, 'Quantidade de sets'), fmtAm)
+              el('div', { className: 'field' }, el('label', null, 'Quantidade de sets (1 a 20)'), setsAm)
             ], async () => {
               if (a.value === b.value) return 'Escolha jogadores diferentes.';
-              const tw = Number(fmtAm.value) || 2;
-              setTimeout(() => openResultDialog({ id: uid(), a: a.value, b: b.value, comp: 'amistoso', stage: 'amistoso', toWin: tw, target: 11, date: iso(new Date()), time: '', sets: null, ts: 0, weight: state.config.amistosoWeight }));
+              const nSets = Math.max(1, Math.min(20, Math.floor(Number(setsAm.value) || 0)));
+              if (!nSets) return 'Informe a quantidade de sets (1 a 20).';
+              setTimeout(() => openResultDialog({ id: uid(), a: a.value, b: b.value, comp: 'amistoso', stage: 'amistoso', setsCount: nSets, toWin: Math.ceil(nSets / 2), target: 11, date: iso(new Date()), time: '', sets: null, ts: 0, weight: state.config.amistosoWeight }));
             }, 'Informar placar');
           }, 'sm pri')
         ) : null

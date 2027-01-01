@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-30T13:53:06.335Z",
+  "updatedAt": "2027-01-01T11:48:31.751Z",
   "sectors": [
     {
       "code": "CEE",
@@ -1515,6 +1515,28 @@
       "sets": null,
       "ts": 0,
       "weight": 1
+    },
+    {
+      "id": "mycxgzqclgvxu",
+      "a": "mya27f5ctknkj",
+      "b": "mya27wx4hxjdc",
+      "comp": "amistoso",
+      "stage": "amistoso",
+      "setsCount": 6,
+      "target": 11,
+      "date": "2026-12-31",
+      "time": "11:30",
+      "sets": [
+        "3-11",
+        "4-11",
+        "6-11",
+        "13-11",
+        "9-11",
+        "7-11"
+      ],
+      "winnerId": "mya27wx4hxjdc",
+      "ts": 1798804079899,
+      "weight": 0.6
     }
   ],
   "tournaments": [

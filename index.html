@@ -1277,23 +1277,64 @@
 
   function openResultDialog(m) {
     if (!adminMode) return;
-    const toWin = m.toWin || 2, target = m.target || 11, old = parseSets(m);
-    const rows = [];
-    const grid = el('div', { className: 'sets-grid' }, el('span'), el('strong', null, pName(m.a)), el('strong', null, pName(m.b)));
-    for (let i = 0; i < 2 * toWin - 1; i++) {
-      const r = [0, 1].map(k => el('input', { type: 'number', min: 0, max: 99, inputMode: 'numeric', value: old[i] ? old[i][k] : '' }));
-      rows.push(r); grid.append(el('span', { className: 'mut' }, 'Set ' + (i + 1)), ...r);
+    let toWin = m.toWin || 2;
+    const target = m.target || 11;
+    const old = parseSets(m);
+    if (old.length > 0) {
+      const ow = setsWon(m);
+      const maxWon = Math.max(ow[0], ow[1]);
+      if (maxWon > toWin) toWin = maxWon;
     }
+
+    const fmtSel = el('select', null,
+      el('option', { value: '1', selected: toWin === 1 }, '1 set (MD1)'),
+      el('option', { value: '2', selected: toWin === 2 }, 'Melhor de 3 (vence quem fizer 2 sets)'),
+      el('option', { value: '3', selected: toWin === 3 }, 'Melhor de 5 (vence quem fizer 3 sets)'),
+      el('option', { value: '4', selected: toWin === 4 }, 'Melhor de 7 (vence quem fizer 4 sets)')
+    );
+
+    const grid = el('div', { className: 'sets-grid' });
+    const metaTxt = el('p', { className: 'mut', style: 'margin:0 0 8px;' });
+    let rows = [];
+
+    function renderSetRows() {
+      const prevVals = rows.map(([x, y]) => [x.value, y.value]);
+      const curToWin = Number(fmtSel.value) || 2;
+      const maxSets = 2 * curToWin - 1;
+      rows = [];
+      metaTxt.textContent = `Melhor de ${maxSets} · vence quem fizer ${curToWin} set(s) · set até ${target} pts · Peso ${matchWeight(m)}×`;
+      grid.replaceChildren(el('span'), el('strong', null, pName(m.a)), el('strong', null, pName(m.b)));
+      for (let i = 0; i < maxSets; i++) {
+        const initA = prevVals[i] ? prevVals[i][0] : (old[i] ? String(old[i][0]) : '');
+        const initB = prevVals[i] ? prevVals[i][1] : (old[i] ? String(old[i][1]) : '');
+        const r = [
+          el('input', { type: 'number', min: 0, max: 99, inputMode: 'numeric', value: initA }),
+          el('input', { type: 'number', min: 0, max: 99, inputMode: 'numeric', value: initB })
+        ];
+        rows.push(r);
+        grid.append(el('span', { className: 'mut' }, 'Set ' + (i + 1)), ...r);
+      }
+    }
+
+    fmtSel.onchange = renderSetRows;
+    renderSetRows();
+
     const dt = el('input', { type: 'date', value: m.date || iso(new Date()) });
     const tm = el('input', { type: 'time', value: m.time || '' });
+
     openDialog('Lançar Resultado', [
-      el('p', { className: 'mut', style: 'margin-top:0;' }, `Melhor de ${2 * toWin - 1} · set até ${target} pts · Peso ${matchWeight(m)}×`),
+      el('div', { className: 'field' },
+        el('label', null, 'Quantidade de sets da partida'),
+        fmtSel
+      ),
+      metaTxt,
       grid,
       el('div', { className: 'grid-2' },
         el('div', { className: 'field' }, el('label', null, 'Data da partida'), dt),
         el('div', { className: 'field' }, el('label', null, 'Horário (opcional)'), tm)
       )
     ], async () => {
+      const curToWin = Number(fmtSel.value) || 2;
       const out = [], w = [0, 0];
       for (const [x, y] of rows) {
         if (x.value === '' && y.value === '') continue;
@@ -1301,11 +1342,11 @@
         if (x.value === '' || y.value === '' || !Number.isInteger(a) || !Number.isInteger(b) || a < 0 || b < 0 || hi < target || dif < 2 || (hi > target && dif !== 2)) {
           return `Set inválido. Vai até ${target} com 2 pts de diferença.`;
         }
-        if (w[0] === toWin || w[1] === toWin) return 'Há sets extras após o fim.';
+        if (w[0] === curToWin || w[1] === curToWin) return 'Há sets extras após o fim.';
         w[a > b ? 0 : 1]++; out.push(a + '-' + b);
       }
-      if (Math.max(...w) !== toWin) return `Alguém precisa ganhar ${toWin} set(s).`;
-      const next = { ...m, sets: out, date: dt.value, time: tm.value, ts: m.ts || Date.now() };
+      if (Math.max(...w) !== curToWin) return `Alguém precisa ganhar ${curToWin} set(s).`;
+      const next = { ...m, toWin: curToWin, sets: out, date: dt.value, time: tm.value, ts: m.ts || Date.now() };
       const idx = state.matches.findIndex(x => x.id === next.id);
       if (idx >= 0) state.matches[idx] = next; else state.matches.push(next);
       if (next.stage === 'ko' || next.stage === '3rd') propagateKO(next);
@@ -2209,9 +2250,22 @@
             const a = el('select', null, ...state.players.map(p => el('option', { value: p.id }, upper(p.name))));
             const b = el('select', null, ...state.players.map(p => el('option', { value: p.id }, upper(p.name))));
             b.value = state.players[1].id;
-            openDialog('Novo Amistoso', [el('div', { className: 'grid-2' }, el('div', { className: 'field' }, el('label', null, 'Jogador 1'), a), el('div', { className: 'field' }, el('label', null, 'Jogador 2'), b))], async () => {
+            const fmtAm = el('select', null,
+              el('option', { value: '1' }, '1 set (MD1)'),
+              el('option', { value: '2', selected: true }, 'Melhor de 3 (vence quem fizer 2 sets)'),
+              el('option', { value: '3' }, 'Melhor de 5 (vence quem fizer 3 sets)'),
+              el('option', { value: '4' }, 'Melhor de 7 (vence quem fizer 4 sets)')
+            );
+            openDialog('Novo Amistoso', [
+              el('div', { className: 'grid-2' },
+                el('div', { className: 'field' }, el('label', null, 'Jogador 1'), a),
+                el('div', { className: 'field' }, el('label', null, 'Jogador 2'), b)
+              ),
+              el('div', { className: 'field' }, el('label', null, 'Quantidade de sets'), fmtAm)
+            ], async () => {
               if (a.value === b.value) return 'Escolha jogadores diferentes.';
-              setTimeout(() => openResultDialog({ id: uid(), a: a.value, b: b.value, comp: 'amistoso', stage: 'amistoso', toWin: 2, target: 11, date: iso(new Date()), time: '', sets: null, ts: 0, weight: state.config.amistosoWeight }));
+              const tw = Number(fmtAm.value) || 2;
+              setTimeout(() => openResultDialog({ id: uid(), a: a.value, b: b.value, comp: 'amistoso', stage: 'amistoso', toWin: tw, target: 11, date: iso(new Date()), time: '', sets: null, ts: 0, weight: state.config.amistosoWeight }));
             }, 'Informar placar');
           }, 'sm pri')
         ) : null
